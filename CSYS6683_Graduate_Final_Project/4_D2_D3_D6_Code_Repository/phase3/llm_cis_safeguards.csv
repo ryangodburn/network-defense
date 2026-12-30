@@ -1,0 +1,28 @@
+Bundle,Safeguard,Title,Techniques
+bundle_1,4.4,Implement and Manage a Firewall on Servers,"T1595, T1210"
+bundle_1,6.2,Establish and Maintain a Secure Configuration Process for Network Infrastructure,T1210
+bundle_1,12.1,Establish and Maintain a Network Boundary,T1595
+bundle_1,13.3,Deploy Network Intrusion Detection Systems,T1595
+bundle_1,7.2,Establish and Maintain a Remediation Process,T1210
+bundle_1,8.5,Collect Detailed Audit Logs,"T1595, T1210"
+bundle_2,4.2,Establish and Maintain a Secure Network Architecture,"T1046, T1021"
+bundle_2,8.2,Collect Audit Logs,"T1046, T1190, T1021, T1048"
+bundle_2,12.1,Establish and Maintain a Vulnerability Management Process,T1190
+bundle_2,13.3,Deploy a Network Intrusion Detection System,"T1046, T1190"
+bundle_2,13.4,Filter Traffic Between Network Segments,"T1046, T1021, T1048"
+bundle_3,4.4,Implement and Manage a Firewall,"T1210, T1499, T1046"
+bundle_3,12.2,Establish and Maintain a Secure Network Architecture,"T1046, T1210"
+bundle_3,13.1,Centralize Security Event Management,"T1046, T1210, T1499"
+bundle_3,13.3,Deploy Network Intrusion Detection Sensors,"T1499, T1210"
+bundle_3,8.5,Collect Detailed Audit Logs,"T1046, T1210, T1499, T1190"
+bundle_4,4.4,Implement and Manage a Firewall on Servers,"T1046, T1210, T1190"
+bundle_4,4.1,Establish and Maintain a Secure Configuration Process,"T1210, T1190"
+bundle_4,12.2,Monitor Network Infrastructure,T1046
+bundle_4,13.1,Centralize Security Event Alerting,"T1046, T1210"
+bundle_4,8.2,Collect Audit Logs,"T1046, T1210, T1190"
+bundle_5,4.4,Implement and Manage a Firewall on Servers,"T1046, T1210"
+bundle_5,13.3,Deploy Network Intrusion Detection/Prevention Systems,"T1210, T1110"
+bundle_5,8.5,Collect Detailed Audit Logs,"T1046, T1110, T1041"
+bundle_5,12.8,Segment the Network,"T1021, T1046"
+bundle_5,12.1,Establish and Maintain a Network Monitoring and Defense Program,"T1046, T1041"
+bundle_5,4.1,Establish and Maintain a Secure Configuration Process,"T1110, T1210"

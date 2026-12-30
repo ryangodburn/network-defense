@@ -1,0 +1,1330 @@
+{
+ "bundle_1": {
+  "summary": "Between 06:31:51 and 06:58:17 UTC on 2015-02-18, source host 175.45.176.0 generated 92 flagged flows toward destination 149.171.126.19. The activity began with isolated probes to ports 445, 80, 111, and 62286, then shifted to a sustained burst of 76 connections targeting port 179 with small, repetitive packet patterns. The Random Forest classifier labeled the majority of flows as Fuzzers (68/92) with a mean confidence of 0.6, suggesting automated scanning or fuzzing, while early service-port flows were labeled Exploits with higher confidence; without payloads the distinction between scanning and exploitation remains uncertain.",
+  "observed_behaviors": [
+   {
+    "behavior": "Multi-port service probing across diverse high and well-known ports (445, 80, 111, 62286) at the start of the window",
+    "likely_objective": "Identify exposed services for potential exploitation or reconnaissance",
+    "basis": "telemetry",
+    "confidence": "medium",
+    "flow_ids": [
+     "F786577",
+     "F592812",
+     "F19987",
+     "F877575"
+    ]
+   },
+   {
+    "behavior": "Sustained burst of 76 connections to destination port 179 with uniform packet counts (10 from source, 6-8 from destination) and small maximum packet lengths (under 310 bytes)",
+    "likely_objective": "Fuzz or actively scan the service on port 179 (hypothesis: BGP)",
+    "basis": "telemetry",
+    "confidence": "high",
+    "flow_ids": [
+     "F166450",
+     "F167333",
+     "F82082",
+     "F82259",
+     "F284563",
+     "F284670",
+     "F284868",
+     "F285259",
+     "F285458",
+     "F286056",
+     "F609931",
+     "F610972",
+     "F611040",
+     "F939640",
+     "F940058",
+     "F59787",
+     "F60215",
+     "F60366",
+     "F920957"
+    ]
+   },
+   {
+    "behavior": "Bidirectional SMB session on port 445 with substantial packet and byte counts (46 packets/11042 bytes from source, 40 packets/9126 bytes from destination) and PSH flag set",
+    "likely_objective": "Exploit or interact with SMB service for initial access or lateral movement",
+    "basis": "telemetry",
+    "confidence": "medium",
+    "flow_ids": [
+     "F786577"
+    ]
+   },
+   {
+    "behavior": "HTTP traffic on port 80 with PSH flag indicating data payload push from the source",
+    "likely_objective": "Attempt web application exploitation or data transfer",
+    "basis": "telemetry",
+    "confidence": "low",
+    "flow_ids": [
+     "F592812",
+     "F166487",
+     "F922222"
+    ]
+   }
+  ],
+  "attack_sequence": [
+   {
+    "step": 1,
+    "time_utc": "2015-02-18 06:31:51",
+    "event": "Initial connection attempt to SMB (port 445) with bidirectional data transfer and exploitation indicators",
+    "flow_ids": [
+     "F786577"
+    ]
+   },
+   {
+    "step": 2,
+    "time_utc": "2015-02-18 06:38:02",
+    "event": "HTTP (port 80) connection with PSH flag, classified as exploitation attempt",
+    "flow_ids": [
+     "F592812"
+    ]
+   },
+   {
+    "step": 3,
+    "time_utc": "2015-02-18 06:47:40",
+    "event": "Reconnaissance probe to RPC portmapper (port 111)",
+    "flow_ids": [
+     "F19987"
+    ]
+   },
+   {
+    "step": 4,
+    "time_utc": "2015-02-18 06:49:24",
+    "event": "Connection to high port 62286 with large response from destination (20752 bytes), classified as Exploits with high confidence",
+    "flow_ids": [
+     "F877575"
+    ]
+   },
+   {
+    "step": 5,
+    "time_utc": "2015-02-18 06:51:24",
+    "event": "Beginning of sustained burst to port 179 (76 flows total) characterized by uniform small-packet connections; sample flows show repetitive 10-packet source patterns until 06:57:02",
+    "flow_ids": [
+     "F166450",
+     "F167333",
+     "F82082",
+     "F82259",
+     "F284563",
+     "F284670",
+     "F284868",
+     "F285259",
+     "F285458",
+     "F286056",
+     "F609931",
+     "F610972",
+     "F611040",
+     "F939640",
+     "F940058",
+     "F59787",
+     "F60215",
+     "F60366",
+     "F920957"
+    ]
+   },
+   {
+    "step": 6,
+    "time_utc": "2015-02-18 06:57:41",
+    "event": "Final HTTP (port 80) connection with PSH flag, classified as Generic with confidence 1.0",
+    "flow_ids": [
+     "F922222"
+    ]
+   }
+  ],
+  "adversary_techniques": [
+   {
+    "tactic": "Reconnaissance",
+    "technique_id": "T1595",
+    "technique_name": "Active Scanning",
+    "basis": "telemetry",
+    "flow_ids": [
+     "F786577",
+     "F592812",
+     "F19987",
+     "F877575",
+     "F166450",
+     "F167333",
+     "F82082",
+     "F82259",
+     "F284563",
+     "F284670",
+     "F284868",
+     "F285259",
+     "F285458",
+     "F286056",
+     "F609931",
+     "F610972",
+     "F611040",
+     "F939640",
+     "F940058",
+     "F59787",
+     "F60215",
+     "F60366",
+     "F920957",
+     "F922222"
+    ]
+   },
+   {
+    "tactic": "Initial Access",
+    "technique_id": "T1210",
+    "technique_name": "Exploitation of Remote Services",
+    "basis": "hypothesis",
+    "flow_ids": [
+     "F786577",
+     "F592812",
+     "F877575",
+     "F166487"
+    ]
+   }
+  ],
+  "missing_evidence": [
+   "Payload contents for flows F786577, F592812, F877575, and the port 179 burst to confirm exploitation versus fuzzing",
+   "Complete list of all 92 flagged flows (only 25 sampled) to verify the full port 179 activity pattern and identify any missed ports",
+   "Host logs from 149.171.126.19 to determine if services on ports 179, 445, 80, 111, or 62286 responded or were compromised",
+   "Service banners or version information for port 179 and 62286 to identify the running software",
+   "BGP session state or routing table snapshots to assess whether port 179 activity represents route hijacking attempts"
+  ],
+  "cis_safeguards": [
+   {
+    "safeguard_id": "4.4",
+    "title": "Implement and Manage a Firewall on Servers",
+    "technique_ids": [
+     "T1595",
+     "T1210"
+    ],
+    "reason": "Block inbound connections to unnecessary ports such as 179, 445, and 62286 from untrusted source IPs to prevent scanning and exploitation."
+   },
+   {
+    "safeguard_id": "6.2",
+    "title": "Establish and Maintain a Secure Configuration Process for Network Infrastructure",
+    "technique_ids": [
+     "T1210"
+    ],
+    "reason": "Harden BGP and other network service configurations on port 179 to prevent exploitation and unauthorized session establishment."
+   },
+   {
+    "safeguard_id": "12.1",
+    "title": "Establish and Maintain a Network Boundary",
+    "technique_ids": [
+     "T1595"
+    ],
+    "reason": "Restrict traffic between network zones so that hosts like 175.45.176.0 cannot reach internal service ports on 149.171.126.19 without explicit authorization."
+   },
+   {
+    "safeguard_id": "13.3",
+    "title": "Deploy Network Intrusion Detection Systems",
+    "technique_ids": [
+     "T1595"
+    ],
+    "reason": "Detect and alert on the high-volume, small-packet connection bursts to port 179 and multi-port scanning patterns observed in the flows."
+   },
+   {
+    "safeguard_id": "7.2",
+    "title": "Establish and Maintain a Remediation Process",
+    "technique_ids": [
+     "T1210"
+    ],
+    "reason": "Patch SMB (445), HTTP (80), and RPC (111) services on the destination host to close vulnerabilities that exploitation attempts may target."
+   },
+   {
+    "safeguard_id": "8.5",
+    "title": "Collect Detailed Audit Logs",
+    "technique_ids": [
+     "T1595",
+     "T1210"
+    ],
+    "reason": "Capture full NetFlow or packet metadata for all flagged flows to support forensic analysis of the scanning and exploitation attempts."
+   }
+  ]
+ },
+ "bundle_2": {
+  "summary": "From 2015-02-18 04:30:02 to 04:59:05 UTC, host 175.45.176.2 generated 92 flagged flows to 149.171.126.11, with the majority targeting destination port 179 (BGP) alongside connections to ports 25 (SMTP) and 445 (SMB). The sampled flows reveal a sustained burst of rapid connections to port 179 from 04:39:04 through 04:46:55 using varying source ports and packet sizes, a large 396,020-byte transfer to port 25 at 04:45:14, and SMB traffic to port 445 beginning at 04:50:04. While the Random Forest classifier labeled flows as Fuzzers, Exploits, and other classes with a mean confidence of 0.63, many individual predictions fall below 0.6 (e.g., F905608 as DoS at 0.29, F172903 as Reconnaissance at 0.45), so the specific attack classes remain uncertain. The observed pattern is consistent with network service discovery or fuzzing of the BGP port followed by potential exploitation or lateral movement attempts via SMTP and SMB.",
+  "observed_behaviors": [
+   {
+    "behavior": "Rapid, repeated TCP connections to destination port 179 from 22 different ephemeral source ports with varying packet sizes (40\u20131500 bytes)",
+    "likely_objective": "Service discovery or fuzzing/probing of the BGP service on the destination host",
+    "basis": "telemetry",
+    "confidence": "high",
+    "flow_ids": [
+     "F171646",
+     "F172176",
+     "F172233",
+     "F172315",
+     "F172469",
+     "F172613",
+     "F172882",
+     "F172903",
+     "F905608",
+     "F905620",
+     "F905684",
+     "F906191",
+     "F906876",
+     "F322057",
+     "F635798",
+     "F348340",
+     "F355634",
+     "F357040",
+     "F581668",
+     "F582387",
+     "F712113",
+     "F814061"
+    ]
+   },
+   {
+    "behavior": "Single large-volume data transfer to port 25 (SMTP) sending 312 packets and 396,020 bytes over 6.6 seconds",
+    "likely_objective": "Potential data exfiltration, spam relay, or exploit delivery via email protocol",
+    "basis": "telemetry",
+    "confidence": "medium",
+    "flow_ids": [
+     "F581825"
+    ]
+   },
+   {
+    "behavior": "TCP connections to port 445 (SMB) transferring 23,186 and 86,562 bytes respectively",
+    "likely_objective": "Attempted lateral movement or exploitation of SMB services",
+    "basis": "telemetry",
+    "confidence": "medium",
+    "flow_ids": [
+     "F1124653",
+     "F1125544"
+    ]
+   }
+  ],
+  "attack_sequence": [
+   {
+    "step": 1,
+    "time_utc": "2015-02-18 04:39:04",
+    "event": "Sustained connection attempts to port 179 begin with rapid flows from multiple source ports (F171646 through F172903)",
+    "flow_ids": [
+     "F171646",
+     "F172176",
+     "F172233",
+     "F172315",
+     "F172469",
+     "F172613",
+     "F172882",
+     "F172903"
+    ]
+   },
+   {
+    "step": 2,
+    "time_utc": "2015-02-18 04:40:08",
+    "event": "Port 179 probing continues with varied packet patterns, including one short flow predicted as DoS at low confidence (F905608)",
+    "flow_ids": [
+     "F905608",
+     "F905620",
+     "F905684",
+     "F906191",
+     "F906876"
+    ]
+   },
+   {
+    "step": 3,
+    "time_utc": "2015-02-18 04:41:25",
+    "event": "Port 179 traffic intensifies with larger payloads up to 1500 bytes in multiple flows",
+    "flow_ids": [
+     "F322057",
+     "F635798",
+     "F348340",
+     "F355634",
+     "F357040",
+     "F581668"
+    ]
+   },
+   {
+    "step": 4,
+    "time_utc": "2015-02-18 04:45:14",
+    "event": "Large data transfer to port 25 (SMTP) totaling 396,020 bytes in a single flow",
+    "flow_ids": [
+     "F581825"
+    ]
+   },
+   {
+    "step": 5,
+    "time_utc": "2015-02-18 04:45:38",
+    "event": "Activity returns to port 179 with increased packet counts (20\u201360 packets per flow) and byte volumes up to 68,006",
+    "flow_ids": [
+     "F582387",
+     "F712113",
+     "F814061"
+    ]
+   },
+   {
+    "step": 6,
+    "time_utc": "2015-02-18 04:50:04",
+    "event": "Traffic shifts to port 445 (SMB) with two flows transferring over 109,000 bytes combined",
+    "flow_ids": [
+     "F1124653",
+     "F1125544"
+    ]
+   }
+  ],
+  "adversary_techniques": [
+   {
+    "tactic": "Discovery",
+    "technique_id": "T1046",
+    "technique_name": "Network Service Discovery",
+    "basis": "hypothesis",
+    "flow_ids": [
+     "F171646",
+     "F172176",
+     "F172233",
+     "F172315",
+     "F172469",
+     "F172613",
+     "F172882",
+     "F172903",
+     "F905608",
+     "F905620",
+     "F905684",
+     "F906191",
+     "F906876",
+     "F322057",
+     "F635798",
+     "F348340",
+     "F355634",
+     "F357040",
+     "F581668",
+     "F582387",
+     "F712113",
+     "F814061"
+    ]
+   },
+   {
+    "tactic": "Initial Access",
+    "technique_id": "T1190",
+    "technique_name": "Exploit Public-Facing Application",
+    "basis": "hypothesis",
+    "flow_ids": [
+     "F171646",
+     "F172233",
+     "F172469",
+     "F322057",
+     "F355634",
+     "F582387",
+     "F712113",
+     "F814061",
+     "F1124653",
+     "F1125544"
+    ]
+   },
+   {
+    "tactic": "Lateral Movement",
+    "technique_id": "T1021",
+    "technique_name": "Remote Services",
+    "basis": "hypothesis",
+    "flow_ids": [
+     "F1124653",
+     "F1125544"
+    ]
+   },
+   {
+    "tactic": "Exfiltration",
+    "technique_id": "T1048",
+    "technique_name": "Exfiltration Over Alternative Protocol",
+    "basis": "hypothesis",
+    "flow_ids": [
+     "F581825"
+    ]
+   }
+  ],
+  "missing_evidence": [
+   "Payload contents of the port 179, 25, and 445 flows to confirm whether traffic represents fuzzing, exploitation, spam, or data exfiltration",
+   "The 67 flagged flows not included in this sample, particularly those between 04:30:02 and 04:39:04, to establish the full initial timeline",
+   "Host-based logs and process execution data from 149.171.126.11 to determine if BGP or SMB services were compromised or accessed",
+   "Full packet captures to verify protocol compliance and distinguish between legitimate BGP peering and malicious connections",
+   "DNS query logs to determine how 175.45.176.2 resolved or targeted 149.171.126.11",
+   "Higher-confidence classification or manual review of low-confidence predictions such as F905608 (DoS, 0.29) and F172903 (Reconnaissance, 0.45) which do not align with their short, low-volume packet summaries"
+  ],
+  "cis_safeguards": [
+   {
+    "safeguard_id": "4.2",
+    "title": "Establish and Maintain a Secure Network Architecture",
+    "technique_ids": [
+     "T1046",
+     "T1021"
+    ],
+    "reason": "Network segmentation and default-deny policies would block client hosts from accessing BGP (179) and SMB (445) ports on servers unless explicitly required for business functions."
+   },
+   {
+    "safeguard_id": "8.2",
+    "title": "Collect Audit Logs",
+    "technique_ids": [
+     "T1046",
+     "T1190",
+     "T1021",
+     "T1048"
+    ],
+    "reason": "Comprehensive audit logging on 149.171.126.11 would reveal whether the connections to ports 179, 25, and 445 resulted in authentication attempts, service access, or data transfer."
+   },
+   {
+    "safeguard_id": "12.1",
+    "title": "Establish and Maintain a Vulnerability Management Process",
+    "technique_ids": [
+     "T1190"
+    ],
+    "reason": "Regular vulnerability scanning and patching of the BGP and SMB services on the destination host would reduce exposure to exploitation attempts observed on ports 179 and 445."
+   },
+   {
+    "safeguard_id": "13.3",
+    "title": "Deploy a Network Intrusion Detection System",
+    "technique_ids": [
+     "T1046",
+     "T1190"
+    ],
+    "reason": "Signature-based network IDS would detect the rapid connection patterns to port 179 and SMB probing with higher confidence than the ML classifier's 0.63 mean confidence."
+   },
+   {
+    "safeguard_id": "13.4",
+    "title": "Filter Traffic Between Network Segments",
+    "technique_ids": [
+     "T1046",
+     "T1021",
+     "T1048"
+    ],
+    "reason": "Stateful inspection firewalls blocking unnecessary ports (179, 445, 25) from the source network segment would prevent these connection attempts from reaching the destination host."
+   }
+  ]
+ },
+ "bundle_3": {
+  "summary": "Between 175.45.176.0 and 149.171.126.15, a sustained campaign over approximately 25 minutes on 2015-02-18 generated 86 flagged flows, predominantly targeting destination port 179 with escalating data volumes from roughly 472 bytes to over 135,000 bytes per flow. The pattern suggests fuzzing or denial-of-service activity against a service on port 179 (hypothesis: BGP), supplemented by isolated probes to ports 80 and 5060. Analysis relies on a sample of 25 flows with a mean classifier confidence of 0.63, so the full attack scope and intent remain partially uncertain.",
+  "observed_behaviors": [
+   {
+    "behavior": "High-frequency TCP connections to destination port 179 from 23 distinct ephemeral source ports in quick succession.",
+    "likely_objective": "Probe or fuzz the service on port 179 (hypothesis: BGP) to discover vulnerabilities or disrupt the service.",
+    "basis": "telemetry",
+    "confidence": "high",
+    "flow_ids": [
+     "F884674",
+     "F884780",
+     "F884968",
+     "F885211",
+     "F885249",
+     "F762571",
+     "F763425",
+     "F98939",
+     "F99242",
+     "F1012750",
+     "F1013129",
+     "F1220291",
+     "F1127068",
+     "F1127251",
+     "F1127460",
+     "F618322",
+     "F618880",
+     "F619164",
+     "F619350",
+     "F619922",
+     "F760674",
+     "F760716",
+     "F760775"
+    ]
+   },
+   {
+    "behavior": "Escalating outbound byte volume to port 179, rising from 472 bytes in early flows to 135,622 bytes in later flows with packet counts increasing from 10 to 112.",
+    "likely_objective": "Execute a volumetric denial-of-service or send large malformed payloads (fuzzing) to overwhelm the destination.",
+    "basis": "telemetry",
+    "confidence": "high",
+    "flow_ids": [
+     "F1127068",
+     "F1127251",
+     "F1127460",
+     "F618322",
+     "F618880",
+     "F619164",
+     "F619350",
+     "F619922",
+     "F760674",
+     "F760716",
+     "F760775"
+    ]
+   },
+   {
+    "behavior": "Single TCP connection to destination port 80 (HTTP) with 1,076 bytes sent from source.",
+    "likely_objective": "Secondary probing or exploitation attempt against a web service on the destination host.",
+    "basis": "telemetry",
+    "confidence": "medium",
+    "flow_ids": [
+     "F43132"
+    ]
+   },
+   {
+    "behavior": "Single UDP packet to destination port 5060 (SIP) with 1,262 bytes and zero response, duration 0 ms.",
+    "likely_objective": "Possible VoIP scanning or SIP probing.",
+    "basis": "telemetry",
+    "confidence": "low",
+    "flow_ids": [
+     "F390580"
+    ]
+   }
+  ],
+  "attack_sequence": [
+   {
+    "step": 1,
+    "time_utc": "2015-02-18 10:36:36.703",
+    "event": "Initial flagged TCP connections to port 179 begin with small, consistent packet counts (10 packets, ~472 bytes).",
+    "flow_ids": [
+     "F884674",
+     "F884780",
+     "F884968",
+     "F885211",
+     "F885249"
+    ]
+   },
+   {
+    "step": 2,
+    "time_utc": "2015-02-18 10:37:16.009",
+    "event": "Continued connections to port 179 with gradually increasing maximum packet length (up to 315 bytes) and stable packet counts.",
+    "flow_ids": [
+     "F762571",
+     "F763425",
+     "F98939",
+     "F99242",
+     "F1012750",
+     "F1013129",
+     "F1220291"
+    ]
+   },
+   {
+    "step": 3,
+    "time_utc": "2015-02-18 10:43:29.894",
+    "event": "Sharp escalation in traffic volume to port 179: packet counts jump to 14-112 and bytes to 8,822-135,622, with maximum packet size reaching 1,500 bytes.",
+    "flow_ids": [
+     "F1127068",
+     "F1127251",
+     "F1127460",
+     "F618322",
+     "F618880",
+     "F619164",
+     "F619350",
+     "F619922",
+     "F760674",
+     "F760716",
+     "F760775"
+    ]
+   },
+   {
+    "step": 4,
+    "time_utc": "2015-02-18 10:48:24.437",
+    "event": "Connection attempt to port 80 (HTTP) on the destination.",
+    "flow_ids": [
+     "F43132"
+    ]
+   },
+   {
+    "step": 5,
+    "time_utc": "2015-02-18 10:53:00.586",
+    "event": "UDP transmission to port 5060 (SIP) with no response received.",
+    "flow_ids": [
+     "F390580"
+    ]
+   }
+  ],
+  "adversary_techniques": [
+   {
+    "tactic": "Discovery",
+    "technique_id": "T1046",
+    "technique_name": "Network Service Discovery",
+    "basis": "hypothesis",
+    "flow_ids": [
+     "F884674",
+     "F884780",
+     "F884968",
+     "F885211",
+     "F885249",
+     "F762571",
+     "F763425",
+     "F98939",
+     "F99242",
+     "F1012750",
+     "F1013129",
+     "F1220291",
+     "F1127068",
+     "F1127251",
+     "F1127460",
+     "F618322",
+     "F618880",
+     "F619164",
+     "F619350",
+     "F619922",
+     "F760674",
+     "F760716",
+     "F760775",
+     "F43132",
+     "F390580"
+    ]
+   },
+   {
+    "tactic": "Initial Access",
+    "technique_id": "T1210",
+    "technique_name": "Exploitation of Remote Services",
+    "basis": "hypothesis",
+    "flow_ids": [
+     "F884780",
+     "F884968",
+     "F762571",
+     "F763425",
+     "F1127251",
+     "F618880",
+     "F619164",
+     "F619922",
+     "F43132"
+    ]
+   },
+   {
+    "tactic": "Impact",
+    "technique_id": "T1499",
+    "technique_name": "Endpoint Denial of Service",
+    "basis": "hypothesis",
+    "flow_ids": [
+     "F1127068",
+     "F1127251",
+     "F1127460",
+     "F618322",
+     "F618880",
+     "F619164",
+     "F619350",
+     "F619922",
+     "F760674",
+     "F760716",
+     "F760775"
+    ]
+   },
+   {
+    "tactic": "Initial Access",
+    "technique_id": "T1190",
+    "technique_name": "Exploit Public-Facing Application",
+    "basis": "hypothesis",
+    "flow_ids": [
+     "F43132"
+    ]
+   }
+  ],
+  "missing_evidence": [
+   "Payload contents of the port 179 flows to confirm whether BGP messages were malformed (fuzzing) or legitimate, and to rule out authorized peering.",
+   "Host logs from 149.171.126.15 to determine if the BGP service crashed, was compromised, or ignored the traffic.",
+   "The 61 flagged flows not included in this sample, which may reveal additional ports, protocols, or phases.",
+   "Network traffic preceding 2015-02-18 10:34:03 to establish whether reconnaissance occurred before the flagged window.",
+   "Identity, ownership, and geolocation of source host 175.45.176.0 to attribute the activity.",
+   "Traffic after 2015-02-18 10:58:50 to determine if the activity ceased or continued beyond the observed window."
+  ],
+  "cis_safeguards": [
+   {
+    "safeguard_id": "4.4",
+    "title": "Implement and Manage a Firewall",
+    "technique_ids": [
+     "T1210",
+     "T1499",
+     "T1046"
+    ],
+    "reason": "Block unsolicited inbound connections to port 179 (BGP) and other unnecessary services from untrusted networks to prevent exploitation and DoS."
+   },
+   {
+    "safeguard_id": "12.2",
+    "title": "Establish and Maintain a Secure Network Architecture",
+    "technique_ids": [
+     "T1046",
+     "T1210"
+    ],
+    "reason": "Segment routing infrastructure so BGP services are not directly reachable from general-purpose network segments or the internet."
+   },
+   {
+    "safeguard_id": "13.1",
+    "title": "Centralize Security Event Management",
+    "technique_ids": [
+     "T1046",
+     "T1210",
+     "T1499"
+    ],
+    "reason": "Correlate NetFlow alerts with endpoint and application logs to distinguish attack traffic from legitimate BGP peering and confirm impact."
+   },
+   {
+    "safeguard_id": "13.3",
+    "title": "Deploy Network Intrusion Detection Sensors",
+    "technique_ids": [
+     "T1499",
+     "T1210"
+    ],
+    "reason": "Detect anomalous packet patterns, such as the sudden volume escalation to port 179, and trigger automated blocking."
+   },
+   {
+    "safeguard_id": "8.5",
+    "title": "Collect Detailed Audit Logs",
+    "technique_ids": [
+     "T1046",
+     "T1210",
+     "T1499",
+     "T1190"
+    ],
+    "reason": "Retain complete flow records for all 86 flagged connections and surrounding periods to enable forensic reconstruction of the full incident."
+   }
+  ]
+ },
+ "bundle_4": {
+  "summary": "Between 04:33:57 and 04:56:51 UTC on 2015-02-18, host 175.45.176.0 generated 42 flagged flows to destination 149.171.126.11 across multiple service ports including SMB (445), HTTP (80), BGP (179), DNS (53), and port 9182. The traffic shows an early burst of high-volume TCP connections to port 445 followed by intermittent HTTP activity and a dense late-window cluster of rapid connections to port 179 from varying source ports. The Random Forest classifier primarily predicted 'Fuzzers' with a mean confidence of 0.67, suggesting possible fuzzing or exploitation attempts, though several individual predictions fall below 0.6 confidence. The overall pattern is consistent with reconnaissance and attempted exploitation of multiple remote services on the destination host.",
+  "observed_behaviors": [
+   {
+    "behavior": "Sustained high-volume TCP connections to port 445 (SMB) with large payloads from the source, totaling over 37KB in the sampled flows",
+    "likely_objective": "Fuzzing or exploiting the SMB service on the destination to gain remote code execution or access",
+    "basis": "telemetry",
+    "confidence": "high",
+    "flow_ids": [
+     "F321347",
+     "F321438",
+     "F321844",
+     "F635668"
+    ]
+   },
+   {
+    "behavior": "Rapid sequential TCP connections to port 179 (BGP) from diverse ephemeral source ports in a tight time window",
+    "likely_objective": "Probing, fuzzing, or attempting to manipulate BGP routing on the destination",
+    "basis": "telemetry",
+    "confidence": "medium",
+    "flow_ids": [
+     "F1196344",
+     "F1196391",
+     "F1196532",
+     "F837471",
+     "F837521",
+     "F837602",
+     "F837735",
+     "F837779",
+     "F837863",
+     "F837900",
+     "F837936",
+     "F838289",
+     "F838463",
+     "F838529",
+     "F838811"
+    ]
+   },
+   {
+    "behavior": "Intermittent TCP connections to port 80 (HTTP) with mixed byte patterns and classifications",
+    "likely_objective": "Web application exploitation or fuzzing of HTTP services",
+    "basis": "telemetry",
+    "confidence": "medium",
+    "flow_ids": [
+     "F355413",
+     "F375031",
+     "F1029374",
+     "F1196747"
+    ]
+   },
+   {
+    "behavior": "Single flow using protocol 132 to port 9182 with symmetric two-packet exchange classified as DoS",
+    "likely_objective": "Potential denial-of-service probe, though single-flow evidence is weak",
+    "basis": "telemetry",
+    "confidence": "low",
+    "flow_ids": [
+     "F711724"
+    ]
+   }
+  ],
+  "attack_sequence": [
+   {
+    "step": 1,
+    "time_utc": "2015-02-18 04:40:57",
+    "event": "Initial burst of high-volume connections to SMB port 445 begins",
+    "flow_ids": [
+     "F321347",
+     "F321438",
+     "F321844",
+     "F635668"
+    ]
+   },
+   {
+    "step": 2,
+    "time_utc": "2015-02-18 04:43:51",
+    "event": "First sampled connection to HTTP port 80",
+    "flow_ids": [
+     "F355413"
+    ]
+   },
+   {
+    "step": 3,
+    "time_utc": "2015-02-18 04:46:21",
+    "event": "Isolated flow to port 9182 using protocol 132",
+    "flow_ids": [
+     "F711724"
+    ]
+   },
+   {
+    "step": 4,
+    "time_utc": "2015-02-18 04:49:50",
+    "event": "Additional HTTP connections to port 80",
+    "flow_ids": [
+     "F375031",
+     "F1029374"
+    ]
+   },
+   {
+    "step": 5,
+    "time_utc": "2015-02-18 04:53:21",
+    "event": "Dense cluster of rapid connections to BGP port 179 begins and continues through 04:54:33",
+    "flow_ids": [
+     "F1196344",
+     "F1196391",
+     "F1196532",
+     "F837471",
+     "F837521",
+     "F837602",
+     "F837735",
+     "F837779",
+     "F837863",
+     "F837900",
+     "F837936",
+     "F838289",
+     "F838463",
+     "F838529",
+     "F838811"
+    ]
+   },
+   {
+    "step": 6,
+    "time_utc": "2015-02-18 04:53:29",
+    "event": "UDP DNS query to port 53 and final sampled HTTP connection",
+    "flow_ids": [
+     "F1196636",
+     "F1196747"
+    ]
+   }
+  ],
+  "adversary_techniques": [
+   {
+    "tactic": "Reconnaissance",
+    "technique_id": "T1046",
+    "technique_name": "Network Service Discovery",
+    "basis": "telemetry",
+    "flow_ids": [
+     "F321347",
+     "F355413",
+     "F1196344",
+     "F1196636",
+     "F711724"
+    ]
+   },
+   {
+    "tactic": "Initial Access",
+    "technique_id": "T1210",
+    "technique_name": "Exploitation of Remote Services",
+    "basis": "hypothesis",
+    "flow_ids": [
+     "F321347",
+     "F321438",
+     "F321844",
+     "F635668",
+     "F355413",
+     "F1029374"
+    ]
+   },
+   {
+    "tactic": "Initial Access",
+    "technique_id": "T1190",
+    "technique_name": "Exploit Public-Facing Application",
+    "basis": "hypothesis",
+    "flow_ids": [
+     "F355413",
+     "F1029374"
+    ]
+   }
+  ],
+  "missing_evidence": [
+   "Payload contents for flows to ports 445, 80, and 179 to confirm whether exploit attempts succeeded or were fuzzing noise",
+   "Host logs from destination 149.171.126.11 to verify service responses, authentication attempts, or crashes",
+   "The 17 flagged flows not included in this sample bundle, which may contain additional ports or patterns",
+   "Process and network logs from source 175.45.176.0 to determine if this is automated attack traffic or benign testing",
+   "Service banners or vulnerability scan results for 149.171.126.11 to assess exposure of SMB, BGP, and HTTP services"
+  ],
+  "cis_safeguards": [
+   {
+    "safeguard_id": "4.4",
+    "title": "Implement and Manage a Firewall on Servers",
+    "technique_ids": [
+     "T1046",
+     "T1210",
+     "T1190"
+    ],
+    "reason": "Blocking unnecessary inbound ports (445, 179, 9182) from untrusted sources would prevent the observed reconnaissance and exploitation attempts."
+   },
+   {
+    "safeguard_id": "4.1",
+    "title": "Establish and Maintain a Secure Configuration Process",
+    "technique_ids": [
+     "T1210",
+     "T1190"
+    ],
+    "reason": "Hardening SMB, HTTP, and BGP services on the destination reduces the attack surface targeted by the observed high-volume and exploit-classified flows."
+   },
+   {
+    "safeguard_id": "12.2",
+    "title": "Monitor Network Infrastructure",
+    "technique_ids": [
+     "T1046"
+    ],
+    "reason": "Continuous NetFlow monitoring detects unusual port scanning patterns like the rapid port 179 connections and high-volume port 445 bursts."
+   },
+   {
+    "safeguard_id": "13.1",
+    "title": "Centralize Security Event Alerting",
+    "technique_ids": [
+     "T1046",
+     "T1210"
+    ],
+    "reason": "Alerting on classifier-flagged anomalies enables rapid response to potential remote service exploitation attempts."
+   },
+   {
+    "safeguard_id": "8.2",
+    "title": "Collect Audit Logs",
+    "technique_ids": [
+     "T1046",
+     "T1210",
+     "T1190"
+    ],
+    "reason": "Retaining NetFlow and flow-level data provides the forensic evidence needed to investigate the 42 flagged flows and confirm attack success."
+   }
+  ]
+ },
+ "bundle_5": {
+  "summary": "Between 03:32:09 and 03:54:10 UTC on 2015-02-18, source host 175.45.176.1 initiated 40 flagged connections to destination 149.171.126.14. The activity began with reconnaissance across multiple service ports (80, 21, 110, 514) followed by a concentrated burst of 15 connections to MySQL port 3306 within three minutes, exhibiting highly regular packet patterns (10 packets, ~600 bytes each direction) consistent with automated brute-force or exploitation attempts. Subsequent flows included a large data transfer from the destination on POP3 port 110 (58,236 bytes) and a large upload to SMTP port 25 (41,128 bytes), suggesting data exfiltration and ingress respectively, plus a connection to SMB port 139. While the classifier labeled most flows as 'Exploits' with high confidence, the UDP 514 'Backdoor' prediction has low confidence (0.48) and the single 'DoS' label on a MySQL flow is below the 0.6 reliability threshold (0.52). Analysis confidence is high for the scanning and MySQL burst patterns, but medium for exfiltration and lateral movement hypotheses given the absence of payload data.",
+  "observed_behaviors": [
+   {
+    "behavior": "Multi-port service reconnaissance against destination ports 80, 21, 110, 514, 3306, 139, and 25",
+    "likely_objective": "Identify open services and potential attack vectors on the destination host",
+    "basis": "telemetry",
+    "confidence": "high",
+    "flow_ids": [
+     "F1035321",
+     "F1034849",
+     "F105668",
+     "F740209",
+     "F741971",
+     "F741985",
+     "F160360",
+     "F835879",
+     "F836516",
+     "F475355"
+    ]
+   },
+   {
+    "behavior": "Rapid sequential TCP connections to MySQL port 3306 with consistent packet sizes (10 packets from src, 10 from dst, ~596 bytes src, ~634 bytes dst per flow)",
+    "likely_objective": "Automated brute-force authentication or SQL injection/exploitation attempts against the database service",
+    "basis": "hypothesis",
+    "confidence": "high",
+    "flow_ids": [
+     "F1203413",
+     "F1203652",
+     "F1203990",
+     "F1204327",
+     "F1204360",
+     "F1204643",
+     "F1204857",
+     "F305378",
+     "F306017",
+     "F306341",
+     "F306404",
+     "F306587",
+     "F1151956",
+     "F1152168",
+     "F1152244"
+    ]
+   },
+   {
+    "behavior": "Large data transfer from destination to source on POP3 port 110 (58,236 bytes from dst, 60 packets from dst)",
+    "likely_objective": "Exfiltration of data from the compromised host to the attacker",
+    "basis": "telemetry",
+    "confidence": "medium",
+    "flow_ids": [
+     "F105668"
+    ]
+   },
+   {
+    "behavior": "Large data upload from source to destination on SMTP port 25 (41,128 bytes from src, 48 packets from src)",
+    "likely_objective": "Ingress of malicious payload, spam, or command data to the destination",
+    "basis": "telemetry",
+    "confidence": "medium",
+    "flow_ids": [
+     "F475355"
+    ]
+   },
+   {
+    "behavior": "TCP connection to SMB/NetBIOS port 139 with bidirectional exchange (28 packets each way, max 835 bytes)",
+    "likely_objective": "Lateral movement or attempt to access file shares on the destination",
+    "basis": "hypothesis",
+    "confidence": "medium",
+    "flow_ids": [
+     "F836516"
+    ]
+   },
+   {
+    "behavior": "UDP packets to syslog port 514 with no response packets (2 packets, zero duration)",
+    "likely_objective": "Possible covert channel, backdoor beacon, or fuzzing attempt",
+    "basis": "telemetry",
+    "confidence": "low",
+    "flow_ids": [
+     "F741971",
+     "F741985"
+    ]
+   }
+  ],
+  "attack_sequence": [
+   {
+    "step": 1,
+    "time_utc": "2015-02-18 03:32:09.874",
+    "event": "Initial HTTP connection to port 80 with full TCP handshake flags",
+    "flow_ids": [
+     "F1035321"
+    ]
+   },
+   {
+    "step": 2,
+    "time_utc": "2015-02-18 03:33:05.671",
+    "event": "FTP port 21 probe with single PSH ACK packet from source (9 bytes)",
+    "flow_ids": [
+     "F1034849"
+    ]
+   },
+   {
+    "step": 3,
+    "time_utc": "2015-02-18 03:34:20.923",
+    "event": "POP3 port 110 connection receiving 58,236 bytes from destination",
+    "flow_ids": [
+     "F105668"
+    ]
+   },
+   {
+    "step": 4,
+    "time_utc": "2015-02-18 03:35:00.915",
+    "event": "HTTP port 80 reconnaissance connection",
+    "flow_ids": [
+     "F740209"
+    ]
+   },
+   {
+    "step": 5,
+    "time_utc": "2015-02-18 03:35:51.271",
+    "event": "Two UDP packets to syslog port 514 with no response",
+    "flow_ids": [
+     "F741971",
+     "F741985"
+    ]
+   },
+   {
+    "step": 6,
+    "time_utc": "2015-02-18 03:38:12.168",
+    "event": "HTTP port 80 connection with 10,784 bytes uploaded from source",
+    "flow_ids": [
+     "F160360"
+    ]
+   },
+   {
+    "step": 7,
+    "time_utc": "2015-02-18 03:39:04.688",
+    "event": "Sustained burst of 15 MySQL port 3306 connections with uniform packet patterns over 2.5 minutes",
+    "flow_ids": [
+     "F1203413",
+     "F1203652",
+     "F1203990",
+     "F1204327",
+     "F1204360",
+     "F1204643",
+     "F1204857",
+     "F305378",
+     "F306017",
+     "F306341",
+     "F306404",
+     "F306587",
+     "F1151956",
+     "F1152168",
+     "F1152244"
+    ]
+   },
+   {
+    "step": 8,
+    "time_utc": "2015-02-18 03:47:11.629",
+    "event": "HTTP port 80 connection with moderate packet exchange",
+    "flow_ids": [
+     "F835879"
+    ]
+   },
+   {
+    "step": 9,
+    "time_utc": "2015-02-18 03:47:31.520",
+    "event": "SMB/NetBIOS port 139 connection with 28 packets each direction",
+    "flow_ids": [
+     "F836516"
+    ]
+   },
+   {
+    "step": 10,
+    "time_utc": "2015-02-18 03:54:10.678",
+    "event": "SMTP port 25 connection with 41,128 bytes uploaded from source",
+    "flow_ids": [
+     "F475355"
+    ]
+   }
+  ],
+  "adversary_techniques": [
+   {
+    "tactic": "Discovery",
+    "technique_id": "T1046",
+    "technique_name": "Network Service Discovery",
+    "basis": "telemetry",
+    "flow_ids": [
+     "F1035321",
+     "F1034849",
+     "F105668",
+     "F740209",
+     "F741971",
+     "F741985",
+     "F160360",
+     "F835879",
+     "F836516",
+     "F475355"
+    ]
+   },
+   {
+    "tactic": "Credential Access",
+    "technique_id": "T1110",
+    "technique_name": "Brute Force",
+    "basis": "hypothesis",
+    "flow_ids": [
+     "F1203413",
+     "F1203652",
+     "F1203990",
+     "F1204327",
+     "F1204360",
+     "F1204643",
+     "F1204857",
+     "F305378",
+     "F306017",
+     "F306341",
+     "F306404",
+     "F306587",
+     "F1151956",
+     "F1152168",
+     "F1152244"
+    ]
+   },
+   {
+    "tactic": "Initial Access",
+    "technique_id": "T1210",
+    "technique_name": "Exploitation of Remote Services",
+    "basis": "hypothesis",
+    "flow_ids": [
+     "F1034849",
+     "F105668",
+     "F1203413",
+     "F1203652",
+     "F1203990",
+     "F1204327",
+     "F1204360",
+     "F1204643",
+     "F1204857",
+     "F305378",
+     "F306017",
+     "F306341",
+     "F306404",
+     "F306587",
+     "F1151956",
+     "F1152168",
+     "F1152244",
+     "F836516"
+    ]
+   },
+   {
+    "tactic": "Exfiltration",
+    "technique_id": "T1041",
+    "technique_name": "Exfiltration Over C2 Channel",
+    "basis": "hypothesis",
+    "flow_ids": [
+     "F105668"
+    ]
+   },
+   {
+    "tactic": "Command and Control",
+    "technique_id": "T1071",
+    "technique_name": "Application Layer Protocol",
+    "basis": "hypothesis",
+    "flow_ids": [
+     "F741971",
+     "F741985",
+     "F475355",
+     "F105668"
+    ]
+   },
+   {
+    "tactic": "Lateral Movement",
+    "technique_id": "T1021",
+    "technique_name": "Remote Services",
+    "basis": "hypothesis",
+    "flow_ids": [
+     "F836516"
+    ]
+   }
+  ],
+  "missing_evidence": [
+   "Payload contents for all 40 flagged flows to distinguish exploitation attempts from legitimate traffic and identify specific malware or exploit code",
+   "Host logs and authentication records on destination 149.171.126.14 to confirm whether MySQL brute-force attempts succeeded or if services on ports 21, 110, and 139 were exploited",
+   "The 15 flagged flows not included in this sample bundle, which may reveal additional attack phases between the listed timestamps",
+   "TCP handshake completion status (the flags show SYN but NetFlow does not indicate whether connections were established or reset)",
+   "DNS resolution and geolocation for both IP addresses to determine if 149.171.126.14 is a legitimate business service or compromised host",
+   "Process execution logs on source 175.45.176.1 to identify the specific tool generating the uniform MySQL connection pattern"
+  ],
+  "cis_safeguards": [
+   {
+    "safeguard_id": "4.4",
+    "title": "Implement and Manage a Firewall on Servers",
+    "technique_ids": [
+     "T1046",
+     "T1210"
+    ],
+    "reason": "Host-based firewall rules restricting access to MySQL (3306), SMB (139), FTP (21), and POP3 (110) would block the observed scanning and exploitation attempts at the network layer."
+   },
+   {
+    "safeguard_id": "13.3",
+    "title": "Deploy Network Intrusion Detection/Prevention Systems",
+    "technique_ids": [
+     "T1210",
+     "T1110"
+    ],
+    "reason": "IDS/IPS signatures could detect the highly regular packet pattern of the MySQL burst and known exploit traffic targeting ports 21, 110, and 139 before successful compromise."
+   },
+   {
+    "safeguard_id": "8.5",
+    "title": "Collect Detailed Audit Logs",
+    "technique_ids": [
+     "T1046",
+     "T1110",
+     "T1041"
+    ],
+    "reason": "Retention of full NetFlow and packet capture data for all 40 flagged flows would enable payload inspection and reconstruction of the complete attack timeline including the unsampled flows."
+   },
+   {
+    "safeguard_id": "12.8",
+    "title": "Segment the Network",
+    "technique_ids": [
+     "T1021",
+     "T1046"
+    ],
+    "reason": "Isolating the destination host in a restricted database or server segment would prevent lateral movement via SMB port 139 and limit scanning to sensitive internal services."
+   },
+   {
+    "safeguard_id": "12.1",
+    "title": "Establish and Maintain a Network Monitoring and Defense Program",
+    "technique_ids": [
+     "T1046",
+     "T1041"
+    ],
+    "reason": "Continuous monitoring of outbound data volumes on ports 110 and 25 would generate alerts for the 58KB and 41KB transfers indicative of exfiltration and ingress."
+   },
+   {
+    "safeguard_id": "4.1",
+    "title": "Establish and Maintain a Secure Configuration Process",
+    "technique_ids": [
+     "T1110",
+     "T1210"
+    ],
+    "reason": "Hardening MySQL with strong authentication, connection rate limiting, and disabling unnecessary services on ports 21, 110, and 514 would prevent brute-force and exploitation attempts."
+   }
+  ]
+ }
+}

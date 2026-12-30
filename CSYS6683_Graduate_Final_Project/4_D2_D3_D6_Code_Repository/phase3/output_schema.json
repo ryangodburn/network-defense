@@ -1,0 +1,164 @@
+{
+ "type": "object",
+ "properties": {
+  "summary": {
+   "type": "string"
+  },
+  "observed_behaviors": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "behavior": {
+      "type": "string"
+     },
+     "likely_objective": {
+      "type": "string"
+     },
+     "basis": {
+      "type": "string",
+      "enum": [
+       "telemetry",
+       "hypothesis"
+      ]
+     },
+     "confidence": {
+      "type": "string",
+      "enum": [
+       "high",
+       "medium",
+       "low"
+      ]
+     },
+     "flow_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "behavior",
+     "likely_objective",
+     "basis",
+     "confidence",
+     "flow_ids"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "attack_sequence": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "step": {
+      "type": "integer"
+     },
+     "time_utc": {
+      "type": "string"
+     },
+     "event": {
+      "type": "string"
+     },
+     "flow_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "step",
+     "time_utc",
+     "event",
+     "flow_ids"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "adversary_techniques": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "tactic": {
+      "type": "string"
+     },
+     "technique_id": {
+      "type": "string"
+     },
+     "technique_name": {
+      "type": "string"
+     },
+     "basis": {
+      "type": "string",
+      "enum": [
+       "telemetry",
+       "hypothesis"
+      ]
+     },
+     "flow_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     }
+    },
+    "required": [
+     "tactic",
+     "technique_id",
+     "technique_name",
+     "basis",
+     "flow_ids"
+    ],
+    "additionalProperties": false
+   }
+  },
+  "missing_evidence": {
+   "type": "array",
+   "items": {
+    "type": "string"
+   }
+  },
+  "cis_safeguards": {
+   "type": "array",
+   "items": {
+    "type": "object",
+    "properties": {
+     "safeguard_id": {
+      "type": "string"
+     },
+     "title": {
+      "type": "string"
+     },
+     "technique_ids": {
+      "type": "array",
+      "items": {
+       "type": "string"
+      }
+     },
+     "reason": {
+      "type": "string"
+     }
+    },
+    "required": [
+     "safeguard_id",
+     "title",
+     "technique_ids",
+     "reason"
+    ],
+    "additionalProperties": false
+   }
+  }
+ },
+ "required": [
+  "summary",
+  "observed_behaviors",
+  "attack_sequence",
+  "adversary_techniques",
+  "missing_evidence",
+  "cis_safeguards"
+ ],
+ "additionalProperties": false
+}

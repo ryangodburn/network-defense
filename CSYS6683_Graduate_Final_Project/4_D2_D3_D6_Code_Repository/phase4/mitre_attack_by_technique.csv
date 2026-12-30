@@ -1,0 +1,11 @@
+Technique,Name,Tactics,Bundles,Telemetry,Hypothesis,Flows cited,Bundle IDs
+T1046,Network Service Discovery,"Discovery, Reconnaissance",4,2,2,62,"bundle_2, bundle_3, bundle_4, bundle_5"
+T1210,Exploitation of Remote Services,Initial Access,4,0,4,37,"bundle_1, bundle_3, bundle_4, bundle_5"
+T1190,Exploit Public-Facing Application,Initial Access,3,0,3,13,"bundle_2, bundle_3, bundle_4"
+T1021,Remote Services,Lateral Movement,2,0,2,3,"bundle_2, bundle_5"
+T1595,Active Scanning,Reconnaissance,1,1,0,24,bundle_1
+T1110,Brute Force,Credential Access,1,0,1,15,bundle_5
+T1499,Endpoint Denial of Service,Impact,1,0,1,11,bundle_3
+T1071,Application Layer Protocol,Command and Control,1,0,1,4,bundle_5
+T1041,Exfiltration Over C2 Channel,Exfiltration,1,0,1,1,bundle_5
+T1048,Exfiltration Over Alternative Protocol,Exfiltration,1,0,1,1,bundle_2

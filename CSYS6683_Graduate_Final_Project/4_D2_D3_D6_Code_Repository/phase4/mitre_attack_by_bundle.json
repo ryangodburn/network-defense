@@ -1,0 +1,335 @@
+{
+ "bundle_1": [
+  {
+   "tactic": "Reconnaissance",
+   "technique_id": "T1595",
+   "technique_name": "Active Scanning",
+   "basis": "telemetry",
+   "flow_ids": [
+    "F786577",
+    "F592812",
+    "F19987",
+    "F877575",
+    "F166450",
+    "F167333",
+    "F82082",
+    "F82259",
+    "F284563",
+    "F284670",
+    "F284868",
+    "F285259",
+    "F285458",
+    "F286056",
+    "F609931",
+    "F610972",
+    "F611040",
+    "F939640",
+    "F940058",
+    "F59787",
+    "F60215",
+    "F60366",
+    "F920957",
+    "F922222"
+   ]
+  },
+  {
+   "tactic": "Initial Access",
+   "technique_id": "T1210",
+   "technique_name": "Exploitation of Remote Services",
+   "basis": "hypothesis",
+   "flow_ids": [
+    "F786577",
+    "F592812",
+    "F877575",
+    "F166487"
+   ]
+  }
+ ],
+ "bundle_2": [
+  {
+   "tactic": "Discovery",
+   "technique_id": "T1046",
+   "technique_name": "Network Service Discovery",
+   "basis": "hypothesis",
+   "flow_ids": [
+    "F171646",
+    "F172176",
+    "F172233",
+    "F172315",
+    "F172469",
+    "F172613",
+    "F172882",
+    "F172903",
+    "F905608",
+    "F905620",
+    "F905684",
+    "F906191",
+    "F906876",
+    "F322057",
+    "F635798",
+    "F348340",
+    "F355634",
+    "F357040",
+    "F581668",
+    "F582387",
+    "F712113",
+    "F814061"
+   ]
+  },
+  {
+   "tactic": "Initial Access",
+   "technique_id": "T1190",
+   "technique_name": "Exploit Public-Facing Application",
+   "basis": "hypothesis",
+   "flow_ids": [
+    "F171646",
+    "F172233",
+    "F172469",
+    "F322057",
+    "F355634",
+    "F582387",
+    "F712113",
+    "F814061",
+    "F1124653",
+    "F1125544"
+   ]
+  },
+  {
+   "tactic": "Lateral Movement",
+   "technique_id": "T1021",
+   "technique_name": "Remote Services",
+   "basis": "hypothesis",
+   "flow_ids": [
+    "F1124653",
+    "F1125544"
+   ]
+  },
+  {
+   "tactic": "Exfiltration",
+   "technique_id": "T1048",
+   "technique_name": "Exfiltration Over Alternative Protocol",
+   "basis": "hypothesis",
+   "flow_ids": [
+    "F581825"
+   ]
+  }
+ ],
+ "bundle_3": [
+  {
+   "tactic": "Discovery",
+   "technique_id": "T1046",
+   "technique_name": "Network Service Discovery",
+   "basis": "hypothesis",
+   "flow_ids": [
+    "F884674",
+    "F884780",
+    "F884968",
+    "F885211",
+    "F885249",
+    "F762571",
+    "F763425",
+    "F98939",
+    "F99242",
+    "F1012750",
+    "F1013129",
+    "F1220291",
+    "F1127068",
+    "F1127251",
+    "F1127460",
+    "F618322",
+    "F618880",
+    "F619164",
+    "F619350",
+    "F619922",
+    "F760674",
+    "F760716",
+    "F760775",
+    "F43132",
+    "F390580"
+   ]
+  },
+  {
+   "tactic": "Initial Access",
+   "technique_id": "T1210",
+   "technique_name": "Exploitation of Remote Services",
+   "basis": "hypothesis",
+   "flow_ids": [
+    "F884780",
+    "F884968",
+    "F762571",
+    "F763425",
+    "F1127251",
+    "F618880",
+    "F619164",
+    "F619922",
+    "F43132"
+   ]
+  },
+  {
+   "tactic": "Impact",
+   "technique_id": "T1499",
+   "technique_name": "Endpoint Denial of Service",
+   "basis": "hypothesis",
+   "flow_ids": [
+    "F1127068",
+    "F1127251",
+    "F1127460",
+    "F618322",
+    "F618880",
+    "F619164",
+    "F619350",
+    "F619922",
+    "F760674",
+    "F760716",
+    "F760775"
+   ]
+  },
+  {
+   "tactic": "Initial Access",
+   "technique_id": "T1190",
+   "technique_name": "Exploit Public-Facing Application",
+   "basis": "hypothesis",
+   "flow_ids": [
+    "F43132"
+   ]
+  }
+ ],
+ "bundle_4": [
+  {
+   "tactic": "Reconnaissance",
+   "technique_id": "T1046",
+   "technique_name": "Network Service Discovery",
+   "basis": "telemetry",
+   "flow_ids": [
+    "F321347",
+    "F355413",
+    "F1196344",
+    "F1196636",
+    "F711724"
+   ]
+  },
+  {
+   "tactic": "Initial Access",
+   "technique_id": "T1210",
+   "technique_name": "Exploitation of Remote Services",
+   "basis": "hypothesis",
+   "flow_ids": [
+    "F321347",
+    "F321438",
+    "F321844",
+    "F635668",
+    "F355413",
+    "F1029374"
+   ]
+  },
+  {
+   "tactic": "Initial Access",
+   "technique_id": "T1190",
+   "technique_name": "Exploit Public-Facing Application",
+   "basis": "hypothesis",
+   "flow_ids": [
+    "F355413",
+    "F1029374"
+   ]
+  }
+ ],
+ "bundle_5": [
+  {
+   "tactic": "Discovery",
+   "technique_id": "T1046",
+   "technique_name": "Network Service Discovery",
+   "basis": "telemetry",
+   "flow_ids": [
+    "F1035321",
+    "F1034849",
+    "F105668",
+    "F740209",
+    "F741971",
+    "F741985",
+    "F160360",
+    "F835879",
+    "F836516",
+    "F475355"
+   ]
+  },
+  {
+   "tactic": "Credential Access",
+   "technique_id": "T1110",
+   "technique_name": "Brute Force",
+   "basis": "hypothesis",
+   "flow_ids": [
+    "F1203413",
+    "F1203652",
+    "F1203990",
+    "F1204327",
+    "F1204360",
+    "F1204643",
+    "F1204857",
+    "F305378",
+    "F306017",
+    "F306341",
+    "F306404",
+    "F306587",
+    "F1151956",
+    "F1152168",
+    "F1152244"
+   ]
+  },
+  {
+   "tactic": "Initial Access",
+   "technique_id": "T1210",
+   "technique_name": "Exploitation of Remote Services",
+   "basis": "hypothesis",
+   "flow_ids": [
+    "F1034849",
+    "F105668",
+    "F1203413",
+    "F1203652",
+    "F1203990",
+    "F1204327",
+    "F1204360",
+    "F1204643",
+    "F1204857",
+    "F305378",
+    "F306017",
+    "F306341",
+    "F306404",
+    "F306587",
+    "F1151956",
+    "F1152168",
+    "F1152244",
+    "F836516"
+   ]
+  },
+  {
+   "tactic": "Exfiltration",
+   "technique_id": "T1041",
+   "technique_name": "Exfiltration Over C2 Channel",
+   "basis": "hypothesis",
+   "flow_ids": [
+    "F105668"
+   ]
+  },
+  {
+   "tactic": "Command and Control",
+   "technique_id": "T1071",
+   "technique_name": "Application Layer Protocol",
+   "basis": "hypothesis",
+   "flow_ids": [
+    "F741971",
+    "F741985",
+    "F475355",
+    "F105668"
+   ]
+  },
+  {
+   "tactic": "Lateral Movement",
+   "technique_id": "T1021",
+   "technique_name": "Remote Services",
+   "basis": "hypothesis",
+   "flow_ids": [
+    "F836516"
+   ]
+  }
+ ]
+}

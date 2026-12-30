@@ -1,0 +1,199 @@
+{
+  "summary": "Between 03:32:09 and 03:54:10 UTC on 2015-02-18, source host 175.45.176.1 initiated 40 flagged connections to destination 149.171.126.14. The activity began with reconnaissance across multiple service ports (80, 21, 110, 514) followed by a concentrated burst of 15 connections to MySQL port 3306 within three minutes, exhibiting highly regular packet patterns (10 packets, ~600 bytes each direction) consistent with automated brute-force or exploitation attempts. Subsequent flows included a large data transfer from the destination on POP3 port 110 (58,236 bytes) and a large upload to SMTP port 25 (41,128 bytes), suggesting data exfiltration and ingress respectively, plus a connection to SMB port 139. While the classifier labeled most flows as 'Exploits' with high confidence, the UDP 514 'Backdoor' prediction has low confidence (0.48) and the single 'DoS' label on a MySQL flow is below the 0.6 reliability threshold (0.52). Analysis confidence is high for the scanning and MySQL burst patterns, but medium for exfiltration and lateral movement hypotheses given the absence of payload data.",
+  "observed_behaviors": [
+    {
+      "behavior": "Multi-port service reconnaissance against destination ports 80, 21, 110, 514, 3306, 139, and 25",
+      "likely_objective": "Identify open services and potential attack vectors on the destination host",
+      "basis": "telemetry",
+      "confidence": "high",
+      "flow_ids": ["F1035321", "F1034849", "F105668", "F740209", "F741971", "F741985", "F160360", "F835879", "F836516", "F475355"]
+    },
+    {
+      "behavior": "Rapid sequential TCP connections to MySQL port 3306 with consistent packet sizes (10 packets from src, 10 from dst, ~596 bytes src, ~634 bytes dst per flow)",
+      "likely_objective": "Automated brute-force authentication or SQL injection/exploitation attempts against the database service",
+      "basis": "hypothesis",
+      "confidence": "high",
+      "flow_ids": ["F1203413", "F1203652", "F1203990", "F1204327", "F1204360", "F1204643", "F1204857", "F305378", "F306017", "F306341", "F306404", "F306587", "F1151956", "F1152168", "F1152244"]
+    },
+    {
+      "behavior": "Large data transfer from destination to source on POP3 port 110 (58,236 bytes from dst, 60 packets from dst)",
+      "likely_objective": "Exfiltration of data from the compromised host to the attacker",
+      "basis": "telemetry",
+      "confidence": "medium",
+      "flow_ids": ["F105668"]
+    },
+    {
+      "behavior": "Large data upload from source to destination on SMTP port 25 (41,128 bytes from src, 48 packets from src)",
+      "likely_objective": "Ingress of malicious payload, spam, or command data to the destination",
+      "basis": "telemetry",
+      "confidence": "medium",
+      "flow_ids": ["F475355"]
+    },
+    {
+      "behavior": "TCP connection to SMB/NetBIOS port 139 with bidirectional exchange (28 packets each way, max 835 bytes)",
+      "likely_objective": "Lateral movement or attempt to access file shares on the destination",
+      "basis": "hypothesis",
+      "confidence": "medium",
+      "flow_ids": ["F836516"]
+    },
+    {
+      "behavior": "UDP packets to syslog port 514 with no response packets (2 packets, zero duration)",
+      "likely_objective": "Possible covert channel, backdoor beacon, or fuzzing attempt",
+      "basis": "telemetry",
+      "confidence": "low",
+      "flow_ids": ["F741971", "F741985"]
+    }
+  ],
+  "attack_sequence": [
+    {
+      "step": 1,
+      "time_utc": "2015-02-18 03:32:09.874",
+      "event": "Initial HTTP connection to port 80 with full TCP handshake flags",
+      "flow_ids": ["F1035321"]
+    },
+    {
+      "step": 2,
+      "time_utc": "2015-02-18 03:33:05.671",
+      "event": "FTP port 21 probe with single PSH ACK packet from source (9 bytes)",
+      "flow_ids": ["F1034849"]
+    },
+    {
+      "step": 3,
+      "time_utc": "2015-02-18 03:34:20.923",
+      "event": "POP3 port 110 connection receiving 58,236 bytes from destination",
+      "flow_ids": ["F105668"]
+    },
+    {
+      "step": 4,
+      "time_utc": "2015-02-18 03:35:00.915",
+      "event": "HTTP port 80 reconnaissance connection",
+      "flow_ids": ["F740209"]
+    },
+    {
+      "step": 5,
+      "time_utc": "2015-02-18 03:35:51.271",
+      "event": "Two UDP packets to syslog port 514 with no response",
+      "flow_ids": ["F741971", "F741985"]
+    },
+    {
+      "step": 6,
+      "time_utc": "2015-02-18 03:38:12.168",
+      "event": "HTTP port 80 connection with 10,784 bytes uploaded from source",
+      "flow_ids": ["F160360"]
+    },
+    {
+      "step": 7,
+      "time_utc": "2015-02-18 03:39:04.688",
+      "event": "Sustained burst of 15 MySQL port 3306 connections with uniform packet patterns over 2.5 minutes",
+      "flow_ids": ["F1203413", "F1203652", "F1203990", "F1204327", "F1204360", "F1204643", "F1204857", "F305378", "F306017", "F306341", "F306404", "F306587", "F1151956", "F1152168", "F1152244"]
+    },
+    {
+      "step": 8,
+      "time_utc": "2015-02-18 03:47:11.629",
+      "event": "HTTP port 80 connection with moderate packet exchange",
+      "flow_ids": ["F835879"]
+    },
+    {
+      "step": 9,
+      "time_utc": "2015-02-18 03:47:31.520",
+      "event": "SMB/NetBIOS port 139 connection with 28 packets each direction",
+      "flow_ids": ["F836516"]
+    },
+    {
+      "step": 10,
+      "time_utc": "2015-02-18 03:54:10.678",
+      "event": "SMTP port 25 connection with 41,128 bytes uploaded from source",
+      "flow_ids": ["F475355"]
+    }
+  ],
+  "adversary_techniques": [
+    {
+      "tactic": "Discovery",
+      "technique_id": "T1046",
+      "technique_name": "Network Service Discovery",
+      "basis": "telemetry",
+      "flow_ids": ["F1035321", "F1034849", "F105668", "F740209", "F741971", "F741985", "F160360", "F835879", "F836516", "F475355"]
+    },
+    {
+      "tactic": "Credential Access",
+      "technique_id": "T1110",
+      "technique_name": "Brute Force",
+      "basis": "hypothesis",
+      "flow_ids": ["F1203413", "F1203652", "F1203990", "F1204327", "F1204360", "F1204643", "F1204857", "F305378", "F306017", "F306341", "F306404", "F306587", "F1151956", "F1152168", "F1152244"]
+    },
+    {
+      "tactic": "Initial Access",
+      "technique_id": "T1210",
+      "technique_name": "Exploitation of Remote Services",
+      "basis": "hypothesis",
+      "flow_ids": ["F1034849", "F105668", "F1203413", "F1203652", "F1203990", "F1204327", "F1204360", "F1204643", "F1204857", "F305378", "F306017", "F306341", "F306404", "F306587", "F1151956", "F1152168", "F1152244", "F836516"]
+    },
+    {
+      "tactic": "Exfiltration",
+      "technique_id": "T1041",
+      "technique_name": "Exfiltration Over C2 Channel",
+      "basis": "hypothesis",
+      "flow_ids": ["F105668"]
+    },
+    {
+      "tactic": "Command and Control",
+      "technique_id": "T1071",
+      "technique_name": "Application Layer Protocol",
+      "basis": "hypothesis",
+      "flow_ids": ["F741971", "F741985", "F475355", "F105668"]
+    },
+    {
+      "tactic": "Lateral Movement",
+      "technique_id": "T1021",
+      "technique_name": "Remote Services",
+      "basis": "hypothesis",
+      "flow_ids": ["F836516"]
+    }
+  ],
+  "missing_evidence": [
+    "Payload contents for all 40 flagged flows to distinguish exploitation attempts from legitimate traffic and identify specific malware or exploit code",
+    "Host logs and authentication records on destination 149.171.126.14 to confirm whether MySQL brute-force attempts succeeded or if services on ports 21, 110, and 139 were exploited",
+    "The 15 flagged flows not included in this sample bundle, which may reveal additional attack phases between the listed timestamps",
+    "TCP handshake completion status (the flags show SYN but NetFlow does not indicate whether connections were established or reset)",
+    "DNS resolution and geolocation for both IP addresses to determine if 149.171.126.14 is a legitimate business service or compromised host",
+    "Process execution logs on source 175.45.176.1 to identify the specific tool generating the uniform MySQL connection pattern"
+  ],
+  "cis_safeguards": [
+    {
+      "safeguard_id": "4.4",
+      "title": "Implement and Manage a Firewall on Servers",
+      "technique_ids": ["T1046", "T1210"],
+      "reason": "Host-based firewall rules restricting access to MySQL (3306), SMB (139), FTP (21), and POP3 (110) would block the observed scanning and exploitation attempts at the network layer."
+    },
+    {
+      "safeguard_id": "13.3",
+      "title": "Deploy Network Intrusion Detection/Prevention Systems",
+      "technique_ids": ["T1210", "T1110"],
+      "reason": "IDS/IPS signatures could detect the highly regular packet pattern of the MySQL burst and known exploit traffic targeting ports 21, 110, and 139 before successful compromise."
+    },
+    {
+      "safeguard_id": "8.5",
+      "title": "Collect Detailed Audit Logs",
+      "technique_ids": ["T1046", "T1110", "T1041"],
+      "reason": "Retention of full NetFlow and packet capture data for all 40 flagged flows would enable payload inspection and reconstruction of the complete attack timeline including the unsampled flows."
+    },
+    {
+      "safeguard_id": "12.8",
+      "title": "Segment the Network",
+      "technique_ids": ["T1021", "T1046"],
+      "reason": "Isolating the destination host in a restricted database or server segment would prevent lateral movement via SMB port 139 and limit scanning to sensitive internal services."
+    },
+    {
+      "safeguard_id": "12.1",
+      "title": "Establish and Maintain a Network Monitoring and Defense Program",
+      "technique_ids": ["T1046", "T1041"],
+      "reason": "Continuous monitoring of outbound data volumes on ports 110 and 25 would generate alerts for the 58KB and 41KB transfers indicative of exfiltration and ingress."
+    },
+    {
+      "safeguard_id": "4.1",
+      "title": "Establish and Maintain a Secure Configuration Process",
+      "technique_ids": ["T1110", "T1210"],
+      "reason": "Hardening MySQL with strong authentication, connection rate limiting, and disabling unnecessary services on ports 21, 110, and 514 would prevent brute-force and exploitation attempts."
+    }
+  ]
+}

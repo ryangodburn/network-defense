@@ -1,0 +1,20 @@
+Bundle,Tactic,Technique,Name,Basis,Flows cited
+bundle_1,Reconnaissance,T1595,Active Scanning,telemetry,24
+bundle_1,Initial Access,T1210,Exploitation of Remote Services,hypothesis,4
+bundle_2,Discovery,T1046,Network Service Discovery,hypothesis,22
+bundle_2,Initial Access,T1190,Exploit Public-Facing Application,hypothesis,10
+bundle_2,Lateral Movement,T1021,Remote Services,hypothesis,2
+bundle_2,Exfiltration,T1048,Exfiltration Over Alternative Protocol,hypothesis,1
+bundle_3,Discovery,T1046,Network Service Discovery,hypothesis,25
+bundle_3,Initial Access,T1210,Exploitation of Remote Services,hypothesis,9
+bundle_3,Impact,T1499,Endpoint Denial of Service,hypothesis,11
+bundle_3,Initial Access,T1190,Exploit Public-Facing Application,hypothesis,1
+bundle_4,Reconnaissance,T1046,Network Service Discovery,telemetry,5
+bundle_4,Initial Access,T1210,Exploitation of Remote Services,hypothesis,6
+bundle_4,Initial Access,T1190,Exploit Public-Facing Application,hypothesis,2
+bundle_5,Discovery,T1046,Network Service Discovery,telemetry,10
+bundle_5,Credential Access,T1110,Brute Force,hypothesis,15
+bundle_5,Initial Access,T1210,Exploitation of Remote Services,hypothesis,18
+bundle_5,Exfiltration,T1041,Exfiltration Over C2 Channel,hypothesis,1
+bundle_5,Command and Control,T1071,Application Layer Protocol,hypothesis,4
+bundle_5,Lateral Movement,T1021,Remote Services,hypothesis,1

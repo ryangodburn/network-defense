@@ -1,0 +1,133 @@
+{
+  "summary": "Between 04:33:57 and 04:56:51 UTC on 2015-02-18, host 175.45.176.0 generated 42 flagged flows to destination 149.171.126.11 across multiple service ports including SMB (445), HTTP (80), BGP (179), DNS (53), and port 9182. The traffic shows an early burst of high-volume TCP connections to port 445 followed by intermittent HTTP activity and a dense late-window cluster of rapid connections to port 179 from varying source ports. The Random Forest classifier primarily predicted 'Fuzzers' with a mean confidence of 0.67, suggesting possible fuzzing or exploitation attempts, though several individual predictions fall below 0.6 confidence. The overall pattern is consistent with reconnaissance and attempted exploitation of multiple remote services on the destination host.",
+  "observed_behaviors": [
+    {
+      "behavior": "Sustained high-volume TCP connections to port 445 (SMB) with large payloads from the source, totaling over 37KB in the sampled flows",
+      "likely_objective": "Fuzzing or exploiting the SMB service on the destination to gain remote code execution or access",
+      "basis": "telemetry",
+      "confidence": "high",
+      "flow_ids": ["F321347", "F321438", "F321844", "F635668"]
+    },
+    {
+      "behavior": "Rapid sequential TCP connections to port 179 (BGP) from diverse ephemeral source ports in a tight time window",
+      "likely_objective": "Probing, fuzzing, or attempting to manipulate BGP routing on the destination",
+      "basis": "telemetry",
+      "confidence": "medium",
+      "flow_ids": ["F1196344", "F1196391", "F1196532", "F837471", "F837521", "F837602", "F837735", "F837779", "F837863", "F837900", "F837936", "F838289", "F838463", "F838529", "F838811"]
+    },
+    {
+      "behavior": "Intermittent TCP connections to port 80 (HTTP) with mixed byte patterns and classifications",
+      "likely_objective": "Web application exploitation or fuzzing of HTTP services",
+      "basis": "telemetry",
+      "confidence": "medium",
+      "flow_ids": ["F355413", "F375031", "F1029374", "F1196747"]
+    },
+    {
+      "behavior": "Single flow using protocol 132 to port 9182 with symmetric two-packet exchange classified as DoS",
+      "likely_objective": "Potential denial-of-service probe, though single-flow evidence is weak",
+      "basis": "telemetry",
+      "confidence": "low",
+      "flow_ids": ["F711724"]
+    }
+  ],
+  "attack_sequence": [
+    {
+      "step": 1,
+      "time_utc": "2015-02-18 04:40:57",
+      "event": "Initial burst of high-volume connections to SMB port 445 begins",
+      "flow_ids": ["F321347", "F321438", "F321844", "F635668"]
+    },
+    {
+      "step": 2,
+      "time_utc": "2015-02-18 04:43:51",
+      "event": "First sampled connection to HTTP port 80",
+      "flow_ids": ["F355413"]
+    },
+    {
+      "step": 3,
+      "time_utc": "2015-02-18 04:46:21",
+      "event": "Isolated flow to port 9182 using protocol 132",
+      "flow_ids": ["F711724"]
+    },
+    {
+      "step": 4,
+      "time_utc": "2015-02-18 04:49:50",
+      "event": "Additional HTTP connections to port 80",
+      "flow_ids": ["F375031", "F1029374"]
+    },
+    {
+      "step": 5,
+      "time_utc": "2015-02-18 04:53:21",
+      "event": "Dense cluster of rapid connections to BGP port 179 begins and continues through 04:54:33",
+      "flow_ids": ["F1196344", "F1196391", "F1196532", "F837471", "F837521", "F837602", "F837735", "F837779", "F837863", "F837900", "F837936", "F838289", "F838463", "F838529", "F838811"]
+    },
+    {
+      "step": 6,
+      "time_utc": "2015-02-18 04:53:29",
+      "event": "UDP DNS query to port 53 and final sampled HTTP connection",
+      "flow_ids": ["F1196636", "F1196747"]
+    }
+  ],
+  "adversary_techniques": [
+    {
+      "tactic": "Reconnaissance",
+      "technique_id": "T1046",
+      "technique_name": "Network Service Discovery",
+      "basis": "telemetry",
+      "flow_ids": ["F321347", "F355413", "F1196344", "F1196636", "F711724"]
+    },
+    {
+      "tactic": "Initial Access",
+      "technique_id": "T1210",
+      "technique_name": "Exploitation of Remote Services",
+      "basis": "hypothesis",
+      "flow_ids": ["F321347", "F321438", "F321844", "F635668", "F355413", "F1029374"]
+    },
+    {
+      "tactic": "Initial Access",
+      "technique_id": "T1190",
+      "technique_name": "Exploit Public-Facing Application",
+      "basis": "hypothesis",
+      "flow_ids": ["F355413", "F1029374"]
+    }
+  ],
+  "missing_evidence": [
+    "Payload contents for flows to ports 445, 80, and 179 to confirm whether exploit attempts succeeded or were fuzzing noise",
+    "Host logs from destination 149.171.126.11 to verify service responses, authentication attempts, or crashes",
+    "The 17 flagged flows not included in this sample bundle, which may contain additional ports or patterns",
+    "Process and network logs from source 175.45.176.0 to determine if this is automated attack traffic or benign testing",
+    "Service banners or vulnerability scan results for 149.171.126.11 to assess exposure of SMB, BGP, and HTTP services"
+  ],
+  "cis_safeguards": [
+    {
+      "safeguard_id": "4.4",
+      "title": "Implement and Manage a Firewall on Servers",
+      "technique_ids": ["T1046", "T1210", "T1190"],
+      "reason": "Blocking unnecessary inbound ports (445, 179, 9182) from untrusted sources would prevent the observed reconnaissance and exploitation attempts."
+    },
+    {
+      "safeguard_id": "4.1",
+      "title": "Establish and Maintain a Secure Configuration Process",
+      "technique_ids": ["T1210", "T1190"],
+      "reason": "Hardening SMB, HTTP, and BGP services on the destination reduces the attack surface targeted by the observed high-volume and exploit-classified flows."
+    },
+    {
+      "safeguard_id": "12.2",
+      "title": "Monitor Network Infrastructure",
+      "technique_ids": ["T1046"],
+      "reason": "Continuous NetFlow monitoring detects unusual port scanning patterns like the rapid port 179 connections and high-volume port 445 bursts."
+    },
+    {
+      "safeguard_id": "13.1",
+      "title": "Centralize Security Event Alerting",
+      "technique_ids": ["T1046", "T1210"],
+      "reason": "Alerting on classifier-flagged anomalies enables rapid response to potential remote service exploitation attempts."
+    },
+    {
+      "safeguard_id": "8.2",
+      "title": "Collect Audit Logs",
+      "technique_ids": ["T1046", "T1210", "T1190"],
+      "reason": "Retaining NetFlow and flow-level data provides the forensic evidence needed to investigate the 42 flagged flows and confirm attack success."
+    }
+  ]
+}

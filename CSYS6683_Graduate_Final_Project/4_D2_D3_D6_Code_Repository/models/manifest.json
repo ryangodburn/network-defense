@@ -1,0 +1,150 @@
+{
+ "seed": 42,
+ "input": "np.log1p of these 39 features, in this order (Phase 1b)",
+ "features": [
+  "LONGEST_FLOW_PKT",
+  "SHORTEST_FLOW_PKT",
+  "MIN_IP_PKT_LEN",
+  "MAX_IP_PKT_LEN",
+  "NUM_PKTS_UP_TO_128_BYTES",
+  "NUM_PKTS_128_TO_256_BYTES",
+  "NUM_PKTS_256_TO_512_BYTES",
+  "NUM_PKTS_512_TO_1024_BYTES",
+  "NUM_PKTS_1024_TO_1514_BYTES",
+  "SRC_TO_DST_IAT_MAX",
+  "SRC_TO_DST_IAT_AVG",
+  "SRC_TO_DST_IAT_STDDEV",
+  "DST_TO_SRC_IAT_MAX",
+  "DST_TO_SRC_IAT_AVG",
+  "DST_TO_SRC_IAT_STDDEV",
+  "PROTOCOL",
+  "L7_PROTO",
+  "TCP_FLAGS",
+  "CLIENT_TCP_FLAGS",
+  "SERVER_TCP_FLAGS",
+  "IN_BYTES",
+  "OUT_BYTES",
+  "IN_PKTS",
+  "OUT_PKTS",
+  "FLOW_DURATION_MILLISECONDS",
+  "DURATION_IN",
+  "DURATION_OUT",
+  "SRC_TO_DST_AVG_THROUGHPUT",
+  "DST_TO_SRC_AVG_THROUGHPUT",
+  "TCP_WIN_MAX_IN",
+  "TCP_WIN_MAX_OUT",
+  "RETRANSMITTED_IN_BYTES",
+  "RETRANSMITTED_IN_PKTS",
+  "RETRANSMITTED_OUT_BYTES",
+  "RETRANSMITTED_OUT_PKTS",
+  "IN_AVG_PKT_LEN",
+  "OUT_AVG_PKT_LEN",
+  "BYTES_RATIO",
+  "PKTS_RATIO"
+ ],
+ "versions": {
+  "python": "3.15.2",
+  "scikit-learn": "1.9.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.2",
+  "joblib": "1.6.0"
+ },
+ "checkpoints": [
+  {
+   "File": "models/random_forest_80-20.joblib",
+   "Model": "Random Forest",
+   "Split": "80/20",
+   "Macro F1": 0.582,
+   "Same predictions as Phase 2a": true,
+   "Size (MB)": 40.8
+  },
+  {
+   "File": "models/random_forest_70-30.joblib",
+   "Model": "Random Forest",
+   "Split": "70/30",
+   "Macro F1": 0.578,
+   "Same predictions as Phase 2a": true,
+   "Size (MB)": 35.9
+  },
+  {
+   "File": "models/random_forest_65-35.joblib",
+   "Model": "Random Forest",
+   "Split": "65/35",
+   "Macro F1": 0.582,
+   "Same predictions as Phase 2a": true,
+   "Size (MB)": 33.2
+  },
+  {
+   "File": "models/naive_bayes_80-20.joblib",
+   "Model": "Naive Bayes",
+   "Split": "80/20",
+   "Macro F1": 0.267,
+   "Same predictions as Phase 2a": true,
+   "Size (MB)": 0.0
+  },
+  {
+   "File": "models/naive_bayes_70-30.joblib",
+   "Model": "Naive Bayes",
+   "Split": "70/30",
+   "Macro F1": 0.264,
+   "Same predictions as Phase 2a": true,
+   "Size (MB)": 0.0
+  },
+  {
+   "File": "models/naive_bayes_65-35.joblib",
+   "Model": "Naive Bayes",
+   "Split": "65/35",
+   "Macro F1": 0.262,
+   "Same predictions as Phase 2a": true,
+   "Size (MB)": 0.0
+  },
+  {
+   "File": "models/svm_80-20.joblib",
+   "Model": "SVM",
+   "Split": "80/20",
+   "Macro F1": 0.299,
+   "Same predictions as Phase 2a": true,
+   "Size (MB)": 0.0
+  },
+  {
+   "File": "models/svm_70-30.joblib",
+   "Model": "SVM",
+   "Split": "70/30",
+   "Macro F1": 0.295,
+   "Same predictions as Phase 2a": true,
+   "Size (MB)": 0.0
+  },
+  {
+   "File": "models/svm_65-35.joblib",
+   "Model": "SVM",
+   "Split": "65/35",
+   "Macro F1": 0.294,
+   "Same predictions as Phase 2a": true,
+   "Size (MB)": 0.0
+  },
+  {
+   "File": "models/c45_decision_tree_80-20.joblib",
+   "Model": "C4.5 Decision Tree",
+   "Split": "80/20",
+   "Macro F1": 0.539,
+   "Same predictions as Phase 2a": true,
+   "Size (MB)": 0.4
+  },
+  {
+   "File": "models/c45_decision_tree_70-30.joblib",
+   "Model": "C4.5 Decision Tree",
+   "Split": "70/30",
+   "Macro F1": 0.535,
+   "Same predictions as Phase 2a": true,
+   "Size (MB)": 0.3
+  },
+  {
+   "File": "models/c45_decision_tree_65-35.joblib",
+   "Model": "C4.5 Decision Tree",
+   "Split": "65/35",
+   "Macro F1": 0.539,
+   "Same predictions as Phase 2a": true,
+   "Size (MB)": 0.3
+  }
+ ]
+}

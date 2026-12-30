@@ -1,0 +1,661 @@
+{
+ "bundle_id": "bundle_1",
+ "scope_note": "NetFlow records from a lab testbed, flagged by a Random Forest classifier on a held-out test sample. The bundle lists a sample of the flagged flows, so time gaps do not mean no activity. Classifier labels are predictions, not confirmed facts. No payloads or host logs are available.",
+ "incident": {
+  "source_ip": "175.45.176.0",
+  "destination_ip": "149.171.126.19",
+  "first_flow_utc": "2015-02-18 06:31:51",
+  "last_flow_utc": "2015-02-18 06:58:17",
+  "flagged_flows": 92,
+  "flows_in_bundle": 25,
+  "predicted_classes": {
+   "Fuzzers": 68,
+   "Exploits": 12,
+   "Backdoor": 6,
+   "Reconnaissance": 3,
+   "Generic": 1,
+   "DoS": 1,
+   "Shellcode": 1
+  },
+  "top_dst_ports": {
+   "179": 76,
+   "80": 7,
+   "111": 2,
+   "445": 1,
+   "1015": 1,
+   "3306": 1,
+   "5555": 1,
+   "513": 1,
+   "21": 1,
+   "62286": 1
+  },
+  "mean_confidence": 0.6
+ },
+ "flows": [
+  {
+   "flow_id": "F786577",
+   "metadata": {
+    "start_utc": "2015-02-18 06:31:51.701",
+    "duration_ms": 2296,
+    "protocol": "TCP",
+    "src_port": 65496,
+    "dst_port": 445
+   },
+   "packet_summary": {
+    "pkts_from_src": 46,
+    "pkts_from_dst": 40,
+    "bytes_from_src": 11042,
+    "bytes_from_dst": 9126,
+    "min_pkt_len": 40,
+    "max_pkt_len": 1500,
+    "tcp_flags": "FIN SYN PSH ACK",
+    "client_tcp_flags": "FIN SYN PSH ACK",
+    "server_tcp_flags": "FIN SYN ACK"
+   },
+   "classifier": {
+    "predicted_class": "Exploits",
+    "confidence": 0.92
+   }
+  },
+  {
+   "flow_id": "F592812",
+   "metadata": {
+    "start_utc": "2015-02-18 06:38:02.631",
+    "duration_ms": 847,
+    "protocol": "TCP",
+    "src_port": 64197,
+    "dst_port": 80
+   },
+   "packet_summary": {
+    "pkts_from_src": 10,
+    "pkts_from_dst": 12,
+    "bytes_from_src": 780,
+    "bytes_from_dst": 4070,
+    "min_pkt_len": 40,
+    "max_pkt_len": 1500,
+    "tcp_flags": "FIN SYN PSH ACK",
+    "client_tcp_flags": "FIN SYN PSH ACK",
+    "server_tcp_flags": "FIN SYN ACK"
+   },
+   "classifier": {
+    "predicted_class": "Exploits",
+    "confidence": 0.72
+   }
+  },
+  {
+   "flow_id": "F19987",
+   "metadata": {
+    "start_utc": "2015-02-18 06:47:40.803",
+    "duration_ms": 3335,
+    "protocol": "TCP",
+    "src_port": 32045,
+    "dst_port": 111
+   },
+   "packet_summary": {
+    "pkts_from_src": 10,
+    "pkts_from_dst": 8,
+    "bytes_from_src": 552,
+    "bytes_from_dst": 336,
+    "min_pkt_len": 40,
+    "max_pkt_len": 100,
+    "tcp_flags": "FIN SYN ACK",
+    "client_tcp_flags": "FIN SYN ACK",
+    "server_tcp_flags": "FIN SYN ACK"
+   },
+   "classifier": {
+    "predicted_class": "Reconnaissance",
+    "confidence": 0.81
+   }
+  },
+  {
+   "flow_id": "F877575",
+   "metadata": {
+    "start_utc": "2015-02-18 06:49:24.140",
+    "duration_ms": 2020,
+    "protocol": "TCP",
+    "src_port": 16125,
+    "dst_port": 62286
+   },
+   "packet_summary": {
+    "pkts_from_src": 10,
+    "pkts_from_dst": 20,
+    "bytes_from_src": 432,
+    "bytes_from_dst": 20752,
+    "min_pkt_len": 40,
+    "max_pkt_len": 1500,
+    "tcp_flags": "FIN SYN ACK",
+    "client_tcp_flags": "FIN SYN ACK",
+    "server_tcp_flags": "FIN SYN ACK"
+   },
+   "classifier": {
+    "predicted_class": "Exploits",
+    "confidence": 0.98
+   }
+  },
+  {
+   "flow_id": "F166450",
+   "metadata": {
+    "start_utc": "2015-02-18 06:51:24.520",
+    "duration_ms": 616,
+    "protocol": "TCP",
+    "src_port": 4150,
+    "dst_port": 179
+   },
+   "packet_summary": {
+    "pkts_from_src": 10,
+    "pkts_from_dst": 6,
+    "bytes_from_src": 966,
+    "bytes_from_dst": 256,
+    "min_pkt_len": 40,
+    "max_pkt_len": 307,
+    "tcp_flags": "FIN SYN ACK",
+    "client_tcp_flags": "FIN SYN ACK",
+    "server_tcp_flags": "FIN SYN ACK"
+   },
+   "classifier": {
+    "predicted_class": "Fuzzers",
+    "confidence": 0.63
+   }
+  },
+  {
+   "flow_id": "F166487",
+   "metadata": {
+    "start_utc": "2015-02-18 06:51:25.248",
+    "duration_ms": 1056,
+    "protocol": "TCP",
+    "src_port": 13867,
+    "dst_port": 80
+   },
+   "packet_summary": {
+    "pkts_from_src": 10,
+    "pkts_from_dst": 10,
+    "bytes_from_src": 816,
+    "bytes_from_dst": 1082,
+    "min_pkt_len": 40,
+    "max_pkt_len": 373,
+    "tcp_flags": "FIN SYN PSH ACK",
+    "client_tcp_flags": "FIN SYN PSH ACK",
+    "server_tcp_flags": "FIN SYN ACK"
+   },
+   "classifier": {
+    "predicted_class": "Exploits",
+    "confidence": 0.61
+   }
+  },
+  {
+   "flow_id": "F167333",
+   "metadata": {
+    "start_utc": "2015-02-18 06:51:51.074",
+    "duration_ms": 491,
+    "protocol": "TCP",
+    "src_port": 6334,
+    "dst_port": 179
+   },
+   "packet_summary": {
+    "pkts_from_src": 10,
+    "pkts_from_dst": 6,
+    "bytes_from_src": 966,
+    "bytes_from_dst": 256,
+    "min_pkt_len": 40,
+    "max_pkt_len": 307,
+    "tcp_flags": "FIN SYN ACK",
+    "client_tcp_flags": "FIN SYN ACK",
+    "server_tcp_flags": "FIN SYN ACK"
+   },
+   "classifier": {
+    "predicted_class": "Reconnaissance",
+    "confidence": 0.34
+   }
+  },
+  {
+   "flow_id": "F82082",
+   "metadata": {
+    "start_utc": "2015-02-18 06:52:00.318",
+    "duration_ms": 968,
+    "protocol": "TCP",
+    "src_port": 44418,
+    "dst_port": 179
+   },
+   "packet_summary": {
+    "pkts_from_src": 10,
+    "pkts_from_dst": 8,
+    "bytes_from_src": 742,
+    "bytes_from_dst": 336,
+    "min_pkt_len": 40,
+    "max_pkt_len": 195,
+    "tcp_flags": "FIN SYN ACK",
+    "client_tcp_flags": "FIN SYN ACK",
+    "server_tcp_flags": "FIN SYN ACK"
+   },
+   "classifier": {
+    "predicted_class": "Fuzzers",
+    "confidence": 0.57
+   }
+  },
+  {
+   "flow_id": "F82259",
+   "metadata": {
+    "start_utc": "2015-02-18 06:52:06.794",
+    "duration_ms": 512,
+    "protocol": "TCP",
+    "src_port": 22226,
+    "dst_port": 179
+   },
+   "packet_summary": {
+    "pkts_from_src": 10,
+    "pkts_from_dst": 6,
+    "bytes_from_src": 546,
+    "bytes_from_dst": 256,
+    "min_pkt_len": 40,
+    "max_pkt_len": 97,
+    "tcp_flags": "FIN SYN ACK",
+    "client_tcp_flags": "FIN SYN ACK",
+    "server_tcp_flags": "FIN SYN ACK"
+   },
+   "classifier": {
+    "predicted_class": "Fuzzers",
+    "confidence": 0.65
+   }
+  },
+  {
+   "flow_id": "F284563",
+   "metadata": {
+    "start_utc": "2015-02-18 06:52:57.874",
+    "duration_ms": 399,
+    "protocol": "TCP",
+    "src_port": 7193,
+    "dst_port": 179
+   },
+   "packet_summary": {
+    "pkts_from_src": 10,
+    "pkts_from_dst": 6,
+    "bytes_from_src": 650,
+    "bytes_from_dst": 256,
+    "min_pkt_len": 40,
+    "max_pkt_len": 149,
+    "tcp_flags": "FIN SYN ACK",
+    "client_tcp_flags": "FIN SYN ACK",
+    "server_tcp_flags": "FIN SYN ACK"
+   },
+   "classifier": {
+    "predicted_class": "Fuzzers",
+    "confidence": 0.5
+   }
+  },
+  {
+   "flow_id": "F284670",
+   "metadata": {
+    "start_utc": "2015-02-18 06:53:01.452",
+    "duration_ms": 1027,
+    "protocol": "TCP",
+    "src_port": 2341,
+    "dst_port": 179
+   },
+   "packet_summary": {
+    "pkts_from_src": 10,
+    "pkts_from_dst": 6,
+    "bytes_from_src": 588,
+    "bytes_from_dst": 256,
+    "min_pkt_len": 40,
+    "max_pkt_len": 118,
+    "tcp_flags": "FIN SYN ACK",
+    "client_tcp_flags": "FIN SYN ACK",
+    "server_tcp_flags": "FIN SYN ACK"
+   },
+   "classifier": {
+    "predicted_class": "Fuzzers",
+    "confidence": 0.88
+   }
+  },
+  {
+   "flow_id": "F284868",
+   "metadata": {
+    "start_utc": "2015-02-18 06:53:09.086",
+    "duration_ms": 662,
+    "protocol": "TCP",
+    "src_port": 64229,
+    "dst_port": 179
+   },
+   "packet_summary": {
+    "pkts_from_src": 10,
+    "pkts_from_dst": 6,
+    "bytes_from_src": 620,
+    "bytes_from_dst": 256,
+    "min_pkt_len": 40,
+    "max_pkt_len": 134,
+    "tcp_flags": "FIN SYN ACK",
+    "client_tcp_flags": "FIN SYN ACK",
+    "server_tcp_flags": "FIN SYN ACK"
+   },
+   "classifier": {
+    "predicted_class": "Backdoor",
+    "confidence": 0.36
+   }
+  },
+  {
+   "flow_id": "F285259",
+   "metadata": {
+    "start_utc": "2015-02-18 06:53:20.319",
+    "duration_ms": 1349,
+    "protocol": "TCP",
+    "src_port": 2850,
+    "dst_port": 179
+   },
+   "packet_summary": {
+    "pkts_from_src": 10,
+    "pkts_from_dst": 8,
+    "bytes_from_src": 622,
+    "bytes_from_dst": 336,
+    "min_pkt_len": 40,
+    "max_pkt_len": 135,
+    "tcp_flags": "FIN SYN ACK",
+    "client_tcp_flags": "FIN SYN ACK",
+    "server_tcp_flags": "FIN SYN ACK"
+   },
+   "classifier": {
+    "predicted_class": "Fuzzers",
+    "confidence": 0.47
+   }
+  },
+  {
+   "flow_id": "F285458",
+   "metadata": {
+    "start_utc": "2015-02-18 06:53:26.563",
+    "duration_ms": 759,
+    "protocol": "TCP",
+    "src_port": 11824,
+    "dst_port": 179
+   },
+   "packet_summary": {
+    "pkts_from_src": 10,
+    "pkts_from_dst": 6,
+    "bytes_from_src": 660,
+    "bytes_from_dst": 256,
+    "min_pkt_len": 40,
+    "max_pkt_len": 154,
+    "tcp_flags": "FIN SYN ACK",
+    "client_tcp_flags": "FIN SYN ACK",
+    "server_tcp_flags": "FIN SYN ACK"
+   },
+   "classifier": {
+    "predicted_class": "Fuzzers",
+    "confidence": 0.43
+   }
+  },
+  {
+   "flow_id": "F286056",
+   "metadata": {
+    "start_utc": "2015-02-18 06:53:44.198",
+    "duration_ms": 557,
+    "protocol": "TCP",
+    "src_port": 13911,
+    "dst_port": 179
+   },
+   "packet_summary": {
+    "pkts_from_src": 10,
+    "pkts_from_dst": 6,
+    "bytes_from_src": 614,
+    "bytes_from_dst": 256,
+    "min_pkt_len": 40,
+    "max_pkt_len": 131,
+    "tcp_flags": "FIN SYN ACK",
+    "client_tcp_flags": "FIN SYN ACK",
+    "server_tcp_flags": "FIN SYN ACK"
+   },
+   "classifier": {
+    "predicted_class": "Fuzzers",
+    "confidence": 0.51
+   }
+  },
+  {
+   "flow_id": "F609931",
+   "metadata": {
+    "start_utc": "2015-02-18 06:54:03.604",
+    "duration_ms": 479,
+    "protocol": "TCP",
+    "src_port": 25889,
+    "dst_port": 179
+   },
+   "packet_summary": {
+    "pkts_from_src": 10,
+    "pkts_from_dst": 6,
+    "bytes_from_src": 624,
+    "bytes_from_dst": 256,
+    "min_pkt_len": 40,
+    "max_pkt_len": 136,
+    "tcp_flags": "FIN SYN ACK",
+    "client_tcp_flags": "FIN SYN ACK",
+    "server_tcp_flags": "FIN SYN ACK"
+   },
+   "classifier": {
+    "predicted_class": "Fuzzers",
+    "confidence": 0.59
+   }
+  },
+  {
+   "flow_id": "F610972",
+   "metadata": {
+    "start_utc": "2015-02-18 06:54:36.276",
+    "duration_ms": 416,
+    "protocol": "TCP",
+    "src_port": 12949,
+    "dst_port": 179
+   },
+   "packet_summary": {
+    "pkts_from_src": 10,
+    "pkts_from_dst": 6,
+    "bytes_from_src": 580,
+    "bytes_from_dst": 256,
+    "min_pkt_len": 40,
+    "max_pkt_len": 114,
+    "tcp_flags": "FIN SYN ACK",
+    "client_tcp_flags": "FIN SYN ACK",
+    "server_tcp_flags": "FIN SYN ACK"
+   },
+   "classifier": {
+    "predicted_class": "Fuzzers",
+    "confidence": 0.39
+   }
+  },
+  {
+   "flow_id": "F611040",
+   "metadata": {
+    "start_utc": "2015-02-18 06:54:36.948",
+    "duration_ms": 865,
+    "protocol": "TCP",
+    "src_port": 63050,
+    "dst_port": 179
+   },
+   "packet_summary": {
+    "pkts_from_src": 10,
+    "pkts_from_dst": 8,
+    "bytes_from_src": 540,
+    "bytes_from_dst": 336,
+    "min_pkt_len": 40,
+    "max_pkt_len": 94,
+    "tcp_flags": "FIN SYN ACK",
+    "client_tcp_flags": "FIN SYN ACK",
+    "server_tcp_flags": "FIN SYN ACK"
+   },
+   "classifier": {
+    "predicted_class": "Fuzzers",
+    "confidence": 0.85
+   }
+  },
+  {
+   "flow_id": "F939640",
+   "metadata": {
+    "start_utc": "2015-02-18 06:55:28.646",
+    "duration_ms": 773,
+    "protocol": "TCP",
+    "src_port": 6996,
+    "dst_port": 179
+   },
+   "packet_summary": {
+    "pkts_from_src": 10,
+    "pkts_from_dst": 6,
+    "bytes_from_src": 648,
+    "bytes_from_dst": 256,
+    "min_pkt_len": 40,
+    "max_pkt_len": 148,
+    "tcp_flags": "FIN SYN ACK",
+    "client_tcp_flags": "FIN SYN ACK",
+    "server_tcp_flags": "FIN SYN ACK"
+   },
+   "classifier": {
+    "predicted_class": "Fuzzers",
+    "confidence": 0.68
+   }
+  },
+  {
+   "flow_id": "F940058",
+   "metadata": {
+    "start_utc": "2015-02-18 06:55:42.053",
+    "duration_ms": 650,
+    "protocol": "TCP",
+    "src_port": 14216,
+    "dst_port": 179
+   },
+   "packet_summary": {
+    "pkts_from_src": 10,
+    "pkts_from_dst": 6,
+    "bytes_from_src": 566,
+    "bytes_from_dst": 256,
+    "min_pkt_len": 40,
+    "max_pkt_len": 107,
+    "tcp_flags": "FIN SYN ACK",
+    "client_tcp_flags": "FIN SYN ACK",
+    "server_tcp_flags": "FIN SYN ACK"
+   },
+   "classifier": {
+    "predicted_class": "Fuzzers",
+    "confidence": 0.58
+   }
+  },
+  {
+   "flow_id": "F59787",
+   "metadata": {
+    "start_utc": "2015-02-18 06:56:21.321",
+    "duration_ms": 598,
+    "protocol": "TCP",
+    "src_port": 46937,
+    "dst_port": 179
+   },
+   "packet_summary": {
+    "pkts_from_src": 10,
+    "pkts_from_dst": 6,
+    "bytes_from_src": 580,
+    "bytes_from_dst": 256,
+    "min_pkt_len": 40,
+    "max_pkt_len": 114,
+    "tcp_flags": "FIN SYN ACK",
+    "client_tcp_flags": "FIN SYN ACK",
+    "server_tcp_flags": "FIN SYN ACK"
+   },
+   "classifier": {
+    "predicted_class": "Fuzzers",
+    "confidence": 0.75
+   }
+  },
+  {
+   "flow_id": "F60215",
+   "metadata": {
+    "start_utc": "2015-02-18 06:56:36.567",
+    "duration_ms": 463,
+    "protocol": "TCP",
+    "src_port": 56068,
+    "dst_port": 179
+   },
+   "packet_summary": {
+    "pkts_from_src": 10,
+    "pkts_from_dst": 6,
+    "bytes_from_src": 534,
+    "bytes_from_dst": 256,
+    "min_pkt_len": 40,
+    "max_pkt_len": 91,
+    "tcp_flags": "FIN SYN ACK",
+    "client_tcp_flags": "FIN SYN ACK",
+    "server_tcp_flags": "FIN SYN ACK"
+   },
+   "classifier": {
+    "predicted_class": "Fuzzers",
+    "confidence": 0.48
+   }
+  },
+  {
+   "flow_id": "F60366",
+   "metadata": {
+    "start_utc": "2015-02-18 06:56:41.895",
+    "duration_ms": 942,
+    "protocol": "TCP",
+    "src_port": 12774,
+    "dst_port": 179
+   },
+   "packet_summary": {
+    "pkts_from_src": 10,
+    "pkts_from_dst": 8,
+    "bytes_from_src": 638,
+    "bytes_from_dst": 336,
+    "min_pkt_len": 40,
+    "max_pkt_len": 143,
+    "tcp_flags": "FIN SYN ACK",
+    "client_tcp_flags": "FIN SYN ACK",
+    "server_tcp_flags": "FIN SYN ACK"
+   },
+   "classifier": {
+    "predicted_class": "Fuzzers",
+    "confidence": 0.8
+   }
+  },
+  {
+   "flow_id": "F920957",
+   "metadata": {
+    "start_utc": "2015-02-18 06:57:02.870",
+    "duration_ms": 446,
+    "protocol": "TCP",
+    "src_port": 56022,
+    "dst_port": 179
+   },
+   "packet_summary": {
+    "pkts_from_src": 10,
+    "pkts_from_dst": 6,
+    "bytes_from_src": 550,
+    "bytes_from_dst": 256,
+    "min_pkt_len": 40,
+    "max_pkt_len": 99,
+    "tcp_flags": "FIN SYN ACK",
+    "client_tcp_flags": "FIN SYN ACK",
+    "server_tcp_flags": "FIN SYN ACK"
+   },
+   "classifier": {
+    "predicted_class": "Exploits",
+    "confidence": 0.34
+   }
+  },
+  {
+   "flow_id": "F922222",
+   "metadata": {
+    "start_utc": "2015-02-18 06:57:41.870",
+    "duration_ms": 242,
+    "protocol": "TCP",
+    "src_port": 58482,
+    "dst_port": 80
+   },
+   "packet_summary": {
+    "pkts_from_src": 10,
+    "pkts_from_dst": 8,
+    "bytes_from_src": 1358,
+    "bytes_from_dst": 1786,
+    "min_pkt_len": 40,
+    "max_pkt_len": 765,
+    "tcp_flags": "FIN SYN PSH ACK",
+    "client_tcp_flags": "FIN SYN PSH ACK",
+    "server_tcp_flags": "FIN SYN ACK"
+   },
+   "classifier": {
+    "predicted_class": "Generic",
+    "confidence": 1.0
+   }
+  }
+ ]
+}
